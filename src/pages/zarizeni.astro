@@ -1,0 +1,161 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+const zarizeni = [
+  {
+    oblast: 'Tepelná čerpadla',
+    polozky: [
+      { nazev: 'MasterTherm', detail: 'Vzduch-voda i země-voda. Přímé řízení přes regulátor.' },
+      { nazev: 'Siemens RVS', detail: 'Regulátory řady RVS (RVS21, RVS46, RVS61 a další). Přímá komunikace přes LAN.' },
+    ],
+  },
+  {
+    oblast: 'Fotovoltaika a baterie',
+    polozky: [
+      { nazev: 'GoodWe', detail: 'Hybridní střídače i battery storage systémy.' },
+      { nazev: 'Solax / DZD', detail: 'Solax prodává pod vlastní značkou i pod značkou DZD – obojí funguje.' },
+      { nazev: 'SMA', detail: 'Sunny Island (bateriový systém) a SMA Home Manager.' },
+      { nazev: 'SolarEdge', detail: 'Hybridní střídače SolarEdge.' },
+      { nazev: 'Fronius', detail: 'Hybridní střídače řady Primo, Symo.' },
+    ],
+  },
+  {
+    oblast: 'Nabíječky elektromobilů',
+    polozky: [
+      { nazev: 'go-e', detail: 'go-e Charger Home+ a Pro. Řízení přes cloud i lokálně v domácí síti.' },
+      { nazev: 'GoodWe HCA', detail: 'Nabíječka přímo od výrobce střídače – propojení s FVE bez přídavného hardware.' },
+    ],
+  },
+  {
+    oblast: 'Elektromobily',
+    polozky: [
+      { nazev: 'Škoda', detail: 'Stav baterie, cílové nabití, měsíční přehled jízd. Vyžaduje aktivní Škoda Connect.' },
+    ],
+  },
+  {
+    oblast: 'Řízení domu',
+    polozky: [
+      { nazev: 'TECH Sinum', detail: 'Centrální řídicí systém domu. sun bee ovládá přes Sinum topení, chlazení i ohřev vody.' },
+    ],
+  },
+  {
+    oblast: 'Vířivky',
+    polozky: [
+      { nazev: 'USSPA', detail: 'Udržovací teplota, noční útlum, ohřev přednostně ze slunce.' },
+    ],
+  },
+];
+
+const instalace = [
+  {
+    typ: 'Rodinný dům – plné řízení',
+    popis: 'TČ + FVE + baterie + elektromobil + vířivka. Plné řízení všeho podle přebytků. Vlajková instalace, na které systém vznikl.',
+    tagy: ['MasterTherm', 'GoodWe', 'go-e', 'Škoda', 'USSPA'],
+  },
+  {
+    typ: 'Dům s centrálním řízením Sinum',
+    popis: 'sun bee řídí přes centrální systém domu TECH Sinum, včetně ekvitermní křivky a ochrany proti legionele.',
+    tagy: ['Siemens RVS', 'TECH Sinum', 'GoodWe'],
+  },
+  {
+    typ: 'Chalupa nebo rekreační objekt',
+    popis: 'Jen tepelné čerpadlo, scény Příjezd / Odjezd, vzdálené předtopení před příjezdem.',
+    tagy: ['MasterTherm', 'SMA'],
+  },
+  {
+    typ: 'Dům se dvěma FVE od různých výrobců',
+    popis: 'Sjednocený přehled obou elektráren a solární přitápění dvou topných okruhů zvlášť.',
+    tagy: ['GoodWe', 'Fronius', 'Siemens RVS'],
+  },
+];
+---
+
+<Layout
+  title="Podporovaná zařízení – sun bee"
+  description="sun bee funguje s tepelnými čerpadly MasterTherm a Siemens RVS, střídači GoodWe, Solax, SMA, SolarEdge a Fronius, nabíječkami go-e a GoodWe HCA, vozy Škoda a vířivkami USSPA."
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Podporovaná zařízení sun bee',
+    description: 'Přehled všech výrobců a typů zařízení, které sun bee podporuje. Ověřeno v reálných instalacích.',
+    url: 'https://sun-bee.vercel.app/zarizeni',
+  }}
+>
+  <Header />
+
+  <main class="max-w-3xl mx-auto px-6 py-16">
+    <div class="mb-12">
+      <a href="/" class="text-sm text-gray-400 hover:text-gray-600 transition-colors">← Zpět</a>
+      <h1 class="text-4xl font-extrabold text-gray-900 mt-4 mb-4 leading-tight">Podporovaná zařízení</h1>
+      <p class="text-lg text-gray-600 leading-relaxed">
+        Všechna zařízení v tomto přehledu jsou ověřena v reálných instalacích.
+        Další lze doplnit, pokud mají přístupná data přes cloud API nebo přímé připojení v domácí síti.
+      </p>
+    </div>
+
+    <!-- Upozornění -->
+    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 mb-12 flex gap-3">
+      <svg class="shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <p class="text-sm text-amber-800">
+        <strong>Důležité:</strong> sun bee zatím nefunguje s každým tepelným čerpadlem – pouze s výrobci
+        uvedenými v tomto přehledu. Pokud máte jiný výrobce, ozvěte se – prověříme dostupnost integrace.
+      </p>
+    </div>
+
+    <!-- Zařízení -->
+    <section class="mb-16">
+      <h2 class="text-2xl font-bold text-gray-900 mb-8">Přehled výrobců</h2>
+      <div class="space-y-8">
+        {zarizeni.map((skupina) => (
+          <div>
+            <h3 class="text-sm font-semibold text-amber-600 uppercase tracking-widest mb-4">{skupina.oblast}</h3>
+            <div class="space-y-3">
+              {skupina.polozky.map((p) => (
+                <div class="bg-gray-50 rounded-xl p-4 flex gap-4">
+                  <svg class="shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <div>
+                    <span class="font-semibold text-gray-900 text-sm">{p.nazev}</span>
+                    <span class="text-sm text-gray-500"> – {p.detail}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Typy instalací -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Příklady instalací</h2>
+      <p class="text-gray-600 mb-8 text-sm">Reálné typy domácností, kde sun bee funguje (bez jmen a adres).</p>
+      <div class="space-y-5">
+        {instalace.map((ins) => (
+          <div class="border border-gray-200 rounded-2xl p-6">
+            <h3 class="font-semibold text-gray-900 mb-2">{ins.typ}</h3>
+            <p class="text-sm text-gray-600 mb-4 leading-relaxed">{ins.popis}</p>
+            <div class="flex flex-wrap gap-2">
+              {ins.tagy.map((tag) => (
+                <span class="text-xs bg-amber-50 text-amber-700 font-medium px-2.5 py-1 rounded-full">{tag}</span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <div class="flex flex-col sm:flex-row gap-3">
+      <a href="/funkce" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm text-center">
+        Přehled funkcí →
+      </a>
+      <a href="/faq" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold px-6 py-3 rounded-xl transition-colors text-sm text-center">
+        Časté otázky
+      </a>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

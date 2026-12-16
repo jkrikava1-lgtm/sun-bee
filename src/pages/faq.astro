@@ -1,0 +1,117 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+const otazky = [
+  {
+    q: 'Co je sun bee?',
+    a: 'sun bee je cloudová služba pro chytré řízení domácí energetiky. Propojuje fotovoltaiku, tepelné čerpadlo, baterii, nabíječku elektromobilu a vířivku. Místo prodeje přebytků ze solárních panelů do sítě je ukládá jako teplo v domě nebo nabíjí auto.',
+  },
+  {
+    q: 'Pro koho je sun bee určen?',
+    a: 'Pro majitele rodinných domů, kteří mají tepelné čerpadlo a fotovoltaiku – s baterií nebo bez ní. Typicky jde o domy, kde každé zařízení má vlastní aplikaci a chybí jednotný přehled a řízení.',
+  },
+  {
+    q: 'Funguje sun bee s každým tepelným čerpadlem?',
+    a: 'Ne. sun bee v současnosti podporuje tepelná čerpadla MasterTherm a regulátory Siemens řady RVS. Jiné výrobce prověřujeme individuálně. Pokud máte jiné tepelné čerpadlo, ozvěte se – zjistíme, zda je integrace možná.',
+  },
+  {
+    q: 'Jaké střídače a baterie sun bee podporuje?',
+    a: 'GoodWe, Solax (i pod značkou DZD), SMA (Sunny Island, Home Manager), SolarEdge a Fronius. Přehled konkrétních modelů najdete na stránce Podporovaná zařízení.',
+  },
+  {
+    q: 'Co se stane, když přestane fungovat internet nebo cloud výrobce?',
+    a: 'sun bee čte data z cloudů výrobců. Pokud cloud výrobce dočasně nefunguje, sun bee nemá aktuální data a přestane řídit – dům pokračuje sám podle svého původního regulátoru. Je to bezpečné: tepelné čerpadlo jede dál, žádné zařízení se nevypne. Jakmile se cloud obnoví, sun bee navazuje automaticky.',
+  },
+  {
+    q: 'Může sun bee poškodit regulátor tepelného čerpadla?',
+    a: 'Ne. sun bee řídí jen hodnoty, které jsou pro danou instalaci domluvené, a hlídá počet zápisů do regulátoru. Paměť regulátoru má omezenou životnost a sun bee ji respektuje – má denní strop zápisů.',
+  },
+  {
+    q: 'Co když chci teplotu změnit sám v aplikaci výrobce?',
+    a: 'sun bee vaši ruční změnu pozná a vezme ji jako nové nastavení. Nepřepíše ji. Pokud jste zvýšili teplotu v aplikaci tepelného čerpadla, sun bee bude od té chvíle pracovat s touto vyšší hodnotou jako s minimem.',
+  },
+  {
+    q: 'Musím kvůli sun bee instalovat v domě nějaký hardware?',
+    a: 'Ne. sun bee běží v cloudu a komunikuje se zařízeními přes jejich vlastní cloudová rozhraní nebo přes domácí síť. Nepotřebujete žádný další server, Raspberry Pi ani jiný hardware.',
+  },
+  {
+    q: 'Jak vypadá dashboard sun bee?',
+    a: 'Dashboard zobrazuje živý diagram toku energie – fotovoltaika, dům, baterie, síť, tepelné čerpadlo, auto – s animovanými čarami podle aktuálního výkonu. Přístupný je v prohlížeči, jako PWA aplikace i jako widget na iPhone. Živé demo bez přihlášení si lze vyzkoušet na domovské stránce.',
+  },
+  {
+    q: 'Mohu sun bee vyzkoušet před tím, než začne řídit můj dům?',
+    a: 'Ano. Nová instalace začíná ve zkušebním režimu – sun bee jen sleduje a zobrazuje, co by udělal, ale do systému nezasahuje. Teprve po ověření a odsouhlasení přejde do ostrého provozu.',
+  },
+  {
+    q: 'Jak rychle sun bee reaguje na změny výroby?',
+    a: 'sun bee vyhodnocuje situaci několikrát za minutu. Reakční doba závisí na tom, jak rychle výrobce aktualizuje data ve svém cloudu – typicky v řádu desítek sekund až jednotek minut.',
+  },
+  {
+    q: 'Funguje sun bee s více fotovoltaikami od různých výrobců?',
+    a: 'Ano. Pokud má dům více FVE od různých výrobců (například GoodWe a Fronius), sun bee je sleduje a řídí dohromady. Dashboard zobrazuje výkon i denní výrobu každé elektrárny zvlášť.',
+  },
+  {
+    q: 'Nabízí sun bee konkrétní záruky úspor v korunách?',
+    a: 'Ne. Konkrétní úspory v korunách ani procentech zatím nemáme podložené systematickým měřením. Garantujeme, že přebytky FVE zůstanou co nejvíce doma a prodej do sítě se minimalizuje – ale konkrétní čísla závisí na každé instalaci jinak.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: otazky.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: a,
+    },
+  })),
+};
+---
+
+<Layout
+  title="Časté otázky – sun bee"
+  description="Odpovědi na nejčastější otázky o sun bee: jak funguje, s jakými zařízeními spolupracuje, co se stane při výpadku internetu a jak začít."
+  jsonLd={jsonLd}
+>
+  <Header />
+
+  <main class="max-w-3xl mx-auto px-6 py-16">
+    <div class="mb-12">
+      <a href="/" class="text-sm text-gray-400 hover:text-gray-600 transition-colors">← Zpět</a>
+      <h1 class="text-4xl font-extrabold text-gray-900 mt-4 mb-4 leading-tight">Časté otázky</h1>
+      <p class="text-lg text-gray-600 leading-relaxed">
+        Odpovědi na nejčastější otázky o sun bee.
+      </p>
+    </div>
+
+    <div class="space-y-6">
+      {otazky.map(({ q, a }, i) => (
+        <div class="border border-gray-200 rounded-2xl p-6">
+          <h2 class="font-semibold text-gray-900 mb-3 flex gap-3">
+            <span class="text-amber-500 font-bold shrink-0">{String(i + 1).padStart(2, '0')}</span>
+            {q}
+          </h2>
+          <p class="text-sm text-gray-600 leading-relaxed pl-9">{a}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-12 bg-amber-50 rounded-2xl p-6 text-center">
+      <h2 class="font-semibold text-gray-900 mb-2">Nenašli jste odpověď?</h2>
+      <p class="text-sm text-gray-600 mb-4">Napište nám – odpovíme na vaši konkrétní situaci.</p>
+      <a
+        href="mailto:info@sun-bee.cz"
+        class="inline-block bg-amber-500 hover:bg-amber-600 text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm"
+      >
+        Napsat dotaz
+      </a>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

@@ -1,0 +1,143 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Jak funguje sun bee – řízení domácí energetiky',
+  description: 'sun bee čte data z cloudů výrobců, vyhodnocuje výrobu, spotřebu, baterii a teploty a rozhoduje, co se s přebytky stane. Vše několikrát za minutu, automaticky.',
+  url: 'https://sun-bee.vercel.app/jak-funguje',
+  publisher: { '@type': 'Organization', name: 'sun bee' },
+};
+---
+
+<Layout
+  title="Jak funguje sun bee – řízení domácí energetiky"
+  description="sun bee čte data z cloudů výrobců, vyhodnocuje výrobu, spotřebu, baterii a teploty a rozhoduje, co se s přebytky stane. Vše několikrát za minutu, automaticky."
+  jsonLd={jsonLd}
+>
+  <Header />
+
+  <main class="max-w-3xl mx-auto px-6 py-16">
+    <div class="mb-12">
+      <a href="/" class="text-sm text-gray-400 hover:text-gray-600 transition-colors">← Zpět</a>
+      <h1 class="text-4xl font-extrabold text-gray-900 mt-4 mb-4 leading-tight">Jak funguje sun bee</h1>
+      <p class="text-lg text-gray-600 leading-relaxed">
+        sun bee je cloudová služba, která několikrát za minutu čte data ze zařízení v domě
+        a rozhoduje, co udělat s přebytky z fotovoltaiky. Vše automaticky – bez zásahu majitele.
+      </p>
+    </div>
+
+    <!-- Architektura -->
+    <section class="mb-14">
+      <h2 class="text-2xl font-bold text-gray-900 mb-6">Kde sun bee sedí v celém systému</h2>
+      <div class="bg-gray-50 rounded-2xl p-8 font-mono text-sm text-gray-700 leading-loose">
+        <div>Fotovoltaika ──┐</div>
+        <div>Baterie ────────┤──► cloudy výrobců ──► <strong class="text-amber-600">sun bee</strong> ──► Tepelné čerpadlo</div>
+        <div>Elektroměr ────┘    nebo přímé                        ├──► Nabíječka auta</div>
+        <div class="ml-40">připojení                        └──► Vířivka</div>
+        <div class="mt-2 ml-56">│</div>
+        <div class="ml-40">Dashboard v mobilu</div>
+      </div>
+      <p class="text-sm text-gray-500 mt-3">
+        sun bee nepotřebuje v domě žádný počítač – běží v cloudu 24/7 a komunikuje se zařízeními přes jejich vlastní cloudová rozhraní nebo přímé připojení v domácí síti.
+      </p>
+    </section>
+
+    <!-- Tok dat -->
+    <section class="mb-14">
+      <h2 class="text-2xl font-bold text-gray-900 mb-6">Co sun bee dělá každou minutu</h2>
+      <ol class="space-y-6">
+        {[
+          {
+            krok: '1. Čte aktuální data',
+            popis: 'Ze cloudů výrobců (stejných, do kterých se dívá jejich aplikace) přečte aktuální výkon fotovoltaiky, stav baterie, odběr ze sítě, teploty v místnostech a stav nabíječky auta.',
+          },
+          {
+            krok: '2. Vyhodnotí situaci',
+            popis: 'Spočítá, kolik elektřiny je v přebytku nebo schodku. Zohlední tarif, nastavená minima komfortu, roční dobu a přepínání režimů (léto / zima / chlazení).',
+          },
+          {
+            krok: '3. Rozhodne, co udělat',
+            popis: 'Podle logiky „nejdřív spotřeba, pak baterie, pak teplo" rozhodne: zvednout teplotu v domě, spustit ohřev vody, zvýšit výkon nabíječky – nebo nic nezměnit.',
+          },
+          {
+            krok: '4. Pošle pokyn',
+            popis: 'Pokyn odešle do regulátoru tepelného čerpadla, nabíječky nebo jiného zařízení. Každý zápis je hlídán – sun bee má denní strop zápisů, aby neoopotřebovával paměť regulátoru.',
+          },
+          {
+            krok: '5. Pozná ruční zásah',
+            popis: 'Pokud majitel mezitím změnil teplotu nebo jiné nastavení v původní aplikaci výrobce, sun bee to pozná a vezme jako nové nastavení. Nepřepíše ho.',
+          },
+        ].map(({ krok, popis }) => (
+          <li class="flex gap-4">
+            <div class="w-6 h-6 rounded-full bg-amber-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+              {krok[0]}
+            </div>
+            <div>
+              <div class="font-semibold text-gray-900 mb-1">{krok}</div>
+              <p class="text-gray-600 text-sm leading-relaxed">{popis}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- Logika přebytků -->
+    <section class="mb-14">
+      <h2 class="text-2xl font-bold text-gray-900 mb-6">Logika nakládání s přebytky</h2>
+      <p class="text-gray-600 mb-6">
+        Dům funguje jako velká akumulační nádrž. Teplo uložené do podlahy, stěn nebo vody vydrží hodiny.
+        sun bee proto upřednostňuje uložení přebytků jako teplo před prodejem do sítě.
+      </p>
+      <div class="space-y-3">
+        {[
+          { priorita: 'Priorita 1', label: 'Pokrytí spotřeby domu', popis: 'Světla, spotřebiče, cirkulační čerpadla.' },
+          { priorita: 'Priorita 2', label: 'Nabití baterie', popis: 'Pokud je baterie k dispozici, nabije se přednostně.' },
+          { priorita: 'Priorita 3', label: 'Přitápění nebo ohřev vody', popis: 'Když je baterie plná a ze střechy by tekla elektřina do sítě, sun bee mírně zvedne žádanou teplotu nebo spustí ohřev bojleru.' },
+          { priorita: 'Priorita 4', label: 'Nabíjení elektromobilu', popis: 'Zbývající přebytek jde do nabíječky auta.' },
+          { priorita: 'Základ', label: 'Prodej do sítě', popis: 'Teprve co nelze nikam uložit, odejde do sítě.' },
+        ].map(({ priorita, label, popis }, i) => (
+          <div class={`flex gap-4 p-4 rounded-xl ${i === 2 ? 'bg-amber-50 border border-amber-200' : 'bg-gray-50'}`}>
+            <span class={`text-xs font-semibold shrink-0 mt-0.5 ${i === 2 ? 'text-amber-600' : 'text-gray-400'}`}>{priorita}</span>
+            <div>
+              <div class="text-sm font-medium text-gray-900">{label}</div>
+              <div class="text-xs text-gray-500 mt-0.5">{popis}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Bezpečnost při výpadku -->
+    <section class="mb-14">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Co se stane při výpadku</h2>
+      <div class="bg-gray-900 rounded-2xl p-6 text-gray-300 text-sm leading-relaxed">
+        <p class="mb-3">
+          sun bee čte data z cloudů výrobců. Pokud cloud výrobce (například GoodWe nebo SMA) dočasně
+          nefunguje, sun bee nemá aktuální data a přestane řídít – dům pokračuje sám podle svého
+          původního regulátoru.
+        </p>
+        <p>
+          Je to bezpečné: tepelné čerpadlo jede dál podle svého programu, žádné zařízení se nevypne.
+          Jakmile se cloud výrobce obnoví, sun bee navazuje automaticky.
+        </p>
+      </div>
+    </section>
+
+    <!-- CTA navigace -->
+    <div class="flex flex-col sm:flex-row gap-3">
+      <a href="/funkce" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm text-center">
+        Zobrazit všechny funkce →
+      </a>
+      <a href="/zarizeni" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold px-6 py-3 rounded-xl transition-colors text-sm text-center">
+        Podporovaná zařízení
+      </a>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

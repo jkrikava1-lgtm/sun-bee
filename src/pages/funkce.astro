@@ -1,0 +1,210 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+const sekce = [
+  {
+    id: 'topeni',
+    nadpis: 'Topení a teplá voda',
+    icon: `<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M8 12h8M12 8v8"/>`,
+    funkce: [
+      {
+        nazev: 'Solární přitápění',
+        popis: 'Při přebytku FVE zvedne žádanou teplotu prostoru o nastavitelný krok (třeba +1 °C). Bez přebytku ji vrátí na minimum, které si nastavil majitel. Pohodlí nikdy neklesne pod toto minimum.',
+      },
+      {
+        nazev: 'Více topných okruhů zvlášť',
+        popis: 'Podlahovka v přízemí a radiátory v patře mohou mít každý vlastní čidlo, minimum i reakci na přebytek. sun bee je řídí nezávisle.',
+      },
+      {
+        nazev: 'Ohřev teplé vody ze slunce (booster)',
+        popis: 'Když je dost výroby a baterie je nabitá, jednou denně dohřeje bojler na vyšší teplotu. Teplá voda je pak připravená na večer z energie ze střechy, ne ze sítě.',
+      },
+      {
+        nazev: 'Ochrana proti legionele',
+        popis: 'Hlídá a plánuje pravidelné přehřátí vody na teplotu dostatečnou k likvidaci bakterií Legionella. Přehřátí naplánuje přednostně na dobu s přebytkem FVE.',
+      },
+      {
+        nazev: 'Ekvitermní křivka',
+        popis: 'U podporovaných regulátorů (Siemens RVS) umí ekvitermní křivku zobrazit a upravit. Křivka určuje, jak teplou vodu má čerpadlo posílat do topení podle venkovní teploty.',
+      },
+      {
+        nazev: 'Léto / zima / chlazení',
+        popis: 'Přepínání sezónních režimů. V letním režimu sun bee přednostně využívá přebytek FVE pro chlazení domu přes reverzní provoz tepelného čerpadla.',
+      },
+      {
+        nazev: 'Zimní oběh s kamny nebo krbem',
+        popis: 'Když se topí v krbu nebo kamnech, sun bee nechá běžet jen oběhové čerpadlo. Teplo ze spalování se rozvede po domě a nic se nebere ze sítě ani od tepelného čerpadla.',
+      },
+      {
+        nazev: 'Scény Příjezd a Odjezd',
+        popis: 'Scéna Odjezd přepne dům do útlumu – sníží teploty na minimum. Scéna Příjezd spustí předtopení, aby byl dům při příchodu komfortní. Obě lze spustit jedním klepnutím odkudkoli.',
+      },
+    ],
+  },
+  {
+    id: 'elektromobil',
+    nadpis: 'Elektromobil',
+    icon: `<rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>`,
+    funkce: [
+      {
+        nazev: 'Nabíjení z přebytků FVE',
+        popis: 'Výkon nabíječky se průběžně upravuje podle aktuálního přebytku fotovoltaiky. Auto jede na slunce – místo aby přebytek odcházel do sítě.',
+      },
+      {
+        nazev: 'Rychlé nabití na jedno tlačítko',
+        popis: 'Když je potřeba rychle nabít bez ohledu na přebytky, stačí jedno klepnutí. Nabíječka pojede na plný výkon.',
+      },
+      {
+        nazev: 'Stav baterie auta a cílové nabití',
+        popis: 'U podporovaných vozů (Škoda) vidíte aktuální stav baterie a můžete nastavit, na kolik procent se auto nabije.',
+      },
+      {
+        nazev: 'Měsíční přehled jízd',
+        popis: 'U podporovaných vozů zobrazí sun bee přehled jízd za měsíc – ujetá vzdálenost, spotřeba energie.',
+      },
+    ],
+  },
+  {
+    id: 'dalsi',
+    nadpis: 'Další spotřebiče',
+    icon: `<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>`,
+    funkce: [
+      {
+        nazev: 'Vířivka',
+        popis: 'Udržovací teplota, noční útlum a ohřev přednostně ze slunce. sun bee naplánuje ohřev vířivky na dobu přebytku FVE.',
+      },
+    ],
+  },
+  {
+    id: 'prehled',
+    nadpis: 'Přehled a ovládání',
+    icon: `<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>`,
+    funkce: [
+      {
+        nazev: 'Dashboard v mobilu i počítači',
+        popis: 'Živý diagram toku energie: fotovoltaika → dům → baterie / síť / tepelné čerpadlo / auto. Čáry jsou animované podle výkonu. Vidíte, co se děje teď.',
+      },
+      {
+        nazev: 'Každá elektrárna zvlášť',
+        popis: 'Pokud má dům více FVE od různých výrobců, dashboard ukáže výkon i denní výrobu každé zvlášť.',
+      },
+      {
+        nazev: 'Grafy a historie',
+        popis: 'Přehled výroby, spotřeby, stavu baterie a teplot za libovolné období.',
+      },
+      {
+        nazev: 'Widget na iPhone',
+        popis: 'Klíčové hodnoty přímo na ploše telefonu bez nutnosti otevírat aplikaci.',
+      },
+      {
+        nazev: 'PWA – funguje jako aplikace',
+        popis: 'sun bee se přidá na plochu telefonu nebo počítače a otevírá se jako klasická aplikace – bez App Store, bez instalace.',
+      },
+      {
+        nazev: 'Upozornění v telefonu',
+        popis: 'Notifikace při poruše tepelného čerpadla, dokončeném ohřevu vody nebo automatickém přepnutí režimu.',
+      },
+    ],
+  },
+  {
+    id: 'bezpecnost',
+    nadpis: 'Bezpečnost a spolehlivost',
+    icon: `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>`,
+    funkce: [
+      {
+        nazev: 'Nikdy nesahá, kam nemá',
+        popis: 'sun bee řídí jen hodnoty, které jsou pro danou instalaci domluvené. Zbytek nechává původnímu regulátoru.',
+      },
+      {
+        nazev: 'Pozná ruční změnu',
+        popis: 'Pokud majitel přenastaví teplotu v původní aplikaci výrobce, sun bee to detekuje a vezme jako nové nastavení. Nepřepíše ho.',
+      },
+      {
+        nazev: 'Zkušební režim',
+        popis: 'Nová instalace nejdřív jen sleduje a zobrazuje, co by systém udělal. Teprve po ověření a odsouhlasení začne sun bee skutečně řídit.',
+      },
+      {
+        nazev: 'Vypínač celého řízení',
+        popis: 'Jedním klepnutím se celé řízení sun bee vypne. Dům pak jede čistě podle svého původního regulátoru, jako by sun bee neexistoval.',
+      },
+      {
+        nazev: 'Šetří paměť regulátoru',
+        popis: 'Počet zápisů do regulátoru je hlídán a omezen denním stropem. Paměť regulátoru má omezenou životnost – sun bee ji respektuje.',
+      },
+      {
+        nazev: 'Běží v cloudu 24/7',
+        popis: 'V domě není potřeba žádný další server ani Raspberry Pi. sun bee běží v cloudu a komunikuje se zařízeními přes internet.',
+      },
+    ],
+  },
+];
+---
+
+<Layout
+  title="Funkce sun bee – kompletní přehled"
+  description="Solární přitápění, ohřev vody ze slunce, nabíjení elektromobilu z přebytků FVE, dashboard v mobilu, scény, ochrana proti legionele a více. Kompletní přehled funkcí sun bee."
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Funkce sun bee',
+    description: 'Kompletní přehled funkcí systému sun bee pro řízení domácí energetiky.',
+    url: 'https://sun-bee.vercel.app/funkce',
+  }}
+>
+  <Header />
+
+  <main class="max-w-3xl mx-auto px-6 py-16">
+    <div class="mb-12">
+      <a href="/" class="text-sm text-gray-400 hover:text-gray-600 transition-colors">← Zpět</a>
+      <h1 class="text-4xl font-extrabold text-gray-900 mt-4 mb-4 leading-tight">Funkce sun bee</h1>
+      <p class="text-lg text-gray-600 leading-relaxed">
+        Kompletní přehled toho, co sun bee umí. Každá funkce je ověřena v reálných instalacích.
+      </p>
+    </div>
+
+    <!-- Rychlá navigace -->
+    <nav class="flex flex-wrap gap-2 mb-14" aria-label="Přeskočit na sekci">
+      {sekce.map((s) => (
+        <a
+          href={`#${s.id}`}
+          class="text-xs font-medium bg-gray-100 hover:bg-amber-50 hover:text-amber-700 text-gray-600 px-3 py-1.5 rounded-full transition-colors"
+        >
+          {s.nadpis}
+        </a>
+      ))}
+    </nav>
+
+    {sekce.map((s) => (
+      <section id={s.id} class="mb-14 scroll-mt-24">
+        <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3">
+          <span class="w-8 h-8 bg-amber-50 rounded-lg flex items-center justify-center shrink-0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={s.icon}></svg>
+          </span>
+          {s.nadpis}
+        </h2>
+        <div class="space-y-5">
+          {s.funkce.map((f) => (
+            <div class="border-l-2 border-amber-200 pl-5">
+              <h3 class="font-semibold text-gray-900 mb-1">{f.nazev}</h3>
+              <p class="text-sm text-gray-600 leading-relaxed">{f.popis}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <div class="flex flex-col sm:flex-row gap-3 mt-8">
+      <a href="/zarizeni" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm text-center">
+        Podporovaná zařízení →
+      </a>
+      <a href="/faq" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold px-6 py-3 rounded-xl transition-colors text-sm text-center">
+        Časté otázky
+      </a>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

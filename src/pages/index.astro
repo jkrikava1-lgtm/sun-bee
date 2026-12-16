@@ -1,40 +1,45 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import '../styles/global.css';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'sun bee',
+    applicationCategory: 'HomeAutomationApplication',
+    operatingSystem: 'Web, iOS, Android',
+    description: 'Chytré řízení domácí energetiky – propojuje fotovoltaiku, tepelné čerpadlo, baterii a nabíječku elektromobilu. Přebytky ze slunce ukládá jako teplo nebo nabíjí auto.',
+    url: 'https://sun-bee.vercel.app',
+    offers: {
+      '@type': 'Offer',
+      availability: 'https://schema.org/InStock',
+    },
+    featureList: [
+      'Solární přitápění z přebytků fotovoltaiky',
+      'Ohřev teplé vody ze slunce',
+      'Nabíjení elektromobilu z přebytků FVE',
+      'Dashboard v mobilu i počítači',
+      'PWA aplikace a widget na iPhone',
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'sun bee',
+    url: 'https://sun-bee.vercel.app',
+  },
+];
 ---
 
-<Layout>
-  <!-- Header -->
-  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-gray-100">
-    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-2">
-        <!-- Logo: dům s kruhovými satelity -->
-        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="16" cy="16" r="15" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/>
-          <path d="M16 8l6 5.5V22h-4v-4h-4v4H8V13.5L16 8z" fill="#f59e0b" stroke="#f59e0b" stroke-width="0.5" stroke-linejoin="round"/>
-          <circle cx="16" cy="4" r="2" fill="#f59e0b" opacity="0.6"/>
-          <circle cx="28" cy="12" r="2" fill="#f59e0b" opacity="0.6"/>
-          <circle cx="28" cy="22" r="2" fill="#f59e0b" opacity="0.6"/>
-          <circle cx="16" cy="29" r="2" fill="#f59e0b" opacity="0.6"/>
-          <circle cx="4" cy="22" r="2" fill="#f59e0b" opacity="0.6"/>
-          <circle cx="4" cy="12" r="2" fill="#f59e0b" opacity="0.6"/>
-        </svg>
-        <span class="font-semibold text-gray-900 tracking-tight">sun bee</span>
-      </a>
-      <nav class="hidden md:flex items-center gap-6 text-sm text-gray-600">
-        <a href="#jak-funguje" class="hover:text-gray-900 transition-colors">Jak funguje</a>
-        <a href="#funkce" class="hover:text-gray-900 transition-colors">Funkce</a>
-        <a href="#zarizeni" class="hover:text-gray-900 transition-colors">Zařízení</a>
-        <a href="#demo" class="hover:text-gray-900 transition-colors">Demo</a>
-      </nav>
-      <a
-        href="#demo"
-        class="text-sm font-medium bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg transition-colors"
-      >
-        Živé demo
-      </a>
-    </div>
-  </header>
+<Layout
+  title="sun bee – chytré řízení domácí energetiky"
+  description="sun bee propojuje fotovoltaiku, tepelné čerpadlo, baterii a nabíječku auta. Přebytky ze slunce ukládá jako teplo nebo nabíjí auto, místo aby se prodávaly do sítě."
+  jsonLd={jsonLd}
+>
+  <Header />
 
   <main>
     <!-- Hero -->
@@ -52,16 +57,10 @@ import '../styles/global.css';
         Místo aby přebytky levně odcházely do sítě, ukládá je jako teplo nebo nabíjí auto.
       </p>
       <div class="flex flex-col sm:flex-row gap-3 justify-center">
-        <a
-          href="#demo"
-          class="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm"
-        >
+        <a href="#demo" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm">
           Vyzkoušet živé demo →
         </a>
-        <a
-          href="#jak-funguje"
-          class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold px-6 py-3 rounded-xl transition-colors text-sm"
-        >
+        <a href="/jak-funguje" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold px-6 py-3 rounded-xl transition-colors text-sm">
           Jak to funguje
         </a>
       </div>
@@ -97,232 +96,133 @@ import '../styles/global.css';
       </div>
     </section>
 
-    <!-- Jak funguje -->
-    <section id="jak-funguje" class="max-w-5xl mx-auto px-6 py-20">
+    <!-- Jak funguje – přehled -->
+    <section class="max-w-5xl mx-auto px-6 py-20">
       <div class="text-center mb-14">
         <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Dům jako akumulační nádrž</h2>
         <p class="text-gray-600 max-w-xl mx-auto">Teplo v podlaze a stěnách vydrží hodiny. sun bee to využívá a ukládá sluneční přebytky tam, kde to dává smysl.</p>
       </div>
-      <div class="grid md:grid-cols-4 gap-4">
-        <div class="relative">
-          <div class="bg-amber-50 rounded-2xl p-6 h-full">
-            <div class="text-2xl font-bold text-amber-500 mb-3">1</div>
-            <h3 class="font-semibold text-gray-900 mb-2">Běžná spotřeba</h3>
-            <p class="text-sm text-gray-600">Nejdřív se pokryje to, co dům aktuálně potřebuje.</p>
+      <div class="grid md:grid-cols-4 gap-4 mb-10">
+        {[
+          ['1', 'Běžná spotřeba', 'Nejdřív se pokryje to, co dům aktuálně potřebuje.', false],
+          ['2', 'Baterie', 'Přebytky nabíjejí baterii na maximum.', false],
+          ['3', 'Teplo a voda', 'Když je baterie plná, sun bee mírně přitopí nebo nahřeje bojler.', true],
+          ['4', 'Zpět na minimum', 'Jakmile přebytek zmizí, vše se vrátí na vaše nastavené minimum.', false],
+        ].map(([num, nadpis, popis, highlight]) => (
+          <div class={`rounded-2xl p-6 ${highlight ? 'bg-amber-500' : 'bg-amber-50'}`}>
+            <div class={`text-2xl font-bold mb-3 ${highlight ? 'text-white/70' : 'text-amber-500'}`}>{num}</div>
+            <h3 class={`font-semibold mb-2 ${highlight ? 'text-white' : 'text-gray-900'}`}>{nadpis}</h3>
+            <p class={`text-sm ${highlight ? 'text-white/80' : 'text-gray-600'}`}>{popis}</p>
           </div>
-        </div>
-        <div class="relative">
-          <div class="bg-amber-50 rounded-2xl p-6 h-full">
-            <div class="text-2xl font-bold text-amber-500 mb-3">2</div>
-            <h3 class="font-semibold text-gray-900 mb-2">Baterie</h3>
-            <p class="text-sm text-gray-600">Přebytky nabíjejí baterii na maximum.</p>
-          </div>
-        </div>
-        <div class="relative">
-          <div class="bg-amber-500 rounded-2xl p-6 h-full">
-            <div class="text-2xl font-bold text-white/70 mb-3">3</div>
-            <h3 class="font-semibold text-white mb-2">Teplo a voda</h3>
-            <p class="text-sm text-white/80">Když je baterie plná, sun bee mírně přitopí nebo nahřeje bojler. Přebytek se uloží jako teplo.</p>
-          </div>
-        </div>
-        <div class="relative">
-          <div class="bg-amber-50 rounded-2xl p-6 h-full">
-            <div class="text-2xl font-bold text-amber-500 mb-3">4</div>
-            <h3 class="font-semibold text-gray-900 mb-2">Zpět na minimum</h3>
-            <p class="text-sm text-gray-600">Jakmile přebytek zmizí, vše se vrátí na vaše nastavené minimum. Pohodlí nikdy neklesne.</p>
-          </div>
-        </div>
+        ))}
+      </div>
+      <div class="text-center">
+        <a href="/jak-funguje" class="text-sm font-medium text-amber-600 hover:text-amber-700 transition-colors">
+          Přečíst podrobný popis →
+        </a>
       </div>
     </section>
 
-    <!-- Funkce -->
-    <section id="funkce" class="bg-gray-50 py-20">
+    <!-- Funkce – přehled -->
+    <section class="bg-gray-50 py-16">
       <div class="max-w-5xl mx-auto px-6">
-        <div class="text-center mb-14">
-          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Co sun bee umí</h2>
+        <div class="text-center mb-10">
+          <h2 class="text-3xl font-bold text-gray-900 mb-3">Co sun bee umí</h2>
         </div>
-        <div class="grid md:grid-cols-2 gap-8">
-
-          <!-- Topení a voda -->
-          <div>
-            <h3 class="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 6v6l4 2"/></svg>
-              Topení a teplá voda
-            </h3>
-            <ul class="space-y-3">
-              {[
-                ['Solární přitápění', 'Při přebytku zvedne žádanou teplotu, bez přebytku ji vrátí na minimum.'],
-                ['Více topných okruhů', 'Podlahovka v přízemí a radiátory v patře – každý okruh samostatně.'],
-                ['Ohřev vody ze slunce', 'Jednou denně dohřeje bojler na vyšší teplotu, když je dost výroby.'],
-                ['Ochrana proti legionele', 'Hlídá a plánuje pravidelné přehřátí vody.'],
-                ['Léto / zima / chlazení', 'Přepínání režimů, v létě chlazení přednostně ze slunce.'],
-                ['Scény Příjezd / Odjezd', 'Dům předtopí nebo přejde do útlumu jedním klepnutím.'],
-              ].map(([nadpis, popis]) => (
-                <li class="flex gap-3">
-                  <svg class="shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <div>
-                    <span class="text-sm font-medium text-gray-900">{nadpis}</span>
-                    <span class="text-sm text-gray-500"> – {popis}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <!-- Elektromobil + přehled -->
-          <div class="space-y-8">
-            <div>
-              <h3 class="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-                Elektromobil
-              </h3>
-              <ul class="space-y-3">
-                {[
-                  ['Nabíjení z přebytků', 'Výkon nabíječky průběžně sleduje přebytek FVE – auto jede na slunce.'],
-                  ['Rychlé nabití', 'Jedno tlačítko pro plný výkon, když je potřeba hned.'],
-                  ['Stav baterie auta', 'Cílové nabití, přehled jízd (u podporovaných vozů).'],
-                ].map(([nadpis, popis]) => (
-                  <li class="flex gap-3">
-                    <svg class="shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <div>
-                      <span class="text-sm font-medium text-gray-900">{nadpis}</span>
-                      <span class="text-sm text-gray-500"> – {popis}</span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 class="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-                Přehled a ovládání
-              </h3>
-              <ul class="space-y-3">
-                {[
-                  ['Dashboard v mobilu i počítači', 'Živý diagram toku energie s animovanými čarami.'],
-                  ['Widget na iPhone', 'Stav domu na ploše telefonu.'],
-                  ['Funguje jako aplikace', 'Přidá se na plochu a otevírá se jako běžná app (PWA).'],
-                  ['Upozornění v telefonu', 'Poruchy, dokončený ohřev, automatická přepnutí.'],
-                ].map(([nadpis, popis]) => (
-                  <li class="flex gap-3">
-                    <svg class="shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                    <div>
-                      <span class="text-sm font-medium text-gray-900">{nadpis}</span>
-                      <span class="text-sm text-gray-500"> – {popis}</span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bezpečnost -->
-    <section class="max-w-5xl mx-auto px-6 py-16">
-      <div class="bg-gray-900 rounded-3xl p-8 md:p-12">
-        <h2 class="text-2xl md:text-3xl font-bold text-white mb-3">Bezpečné a spolehlivé</h2>
-        <p class="text-gray-400 mb-8 max-w-lg">sun bee nikdy nesahá tam, kde nemá. A když přestane fungovat cloud výrobce, dům pokračuje sám podle původního regulátoru.</p>
-        <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+        <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4 mb-8">
           {[
-            ['Nikdy nepřepíše ruční nastavení', 'Když změníte teplotu v původní aplikaci, sun bee to vezme jako nové nastavení.'],
-            ['Zkušební režim', 'Nejdřív sleduje a ukazuje, co by udělal. Řídit začne až po ověření.'],
-            ['Vypínač celého řízení', 'Jedním klepnutím dům přejde zpět na původní regulátor.'],
-            ['Šetří paměť regulátoru', 'Hlídá počet zápisů, má denní strop.'],
-            ['Běží v cloudu 24/7', 'V domě není potřeba žádný další počítač.'],
-            ['Bezpečný výpadek', 'Při výpadku cloudu výrobce dům jede podle svého regulátoru – bezpečně, bez zásahu.'],
+            ['Solární přitápění', 'Při přebytku zvedne teplotu, bez přebytku ji vrátí.'],
+            ['Ohřev vody ze slunce', 'Dohřeje bojler, když je dost výroby a baterie plná.'],
+            ['Nabíjení auta z FVE', 'Výkon nabíječky průběžně sleduje přebytek ze střechy.'],
+            ['Více topných okruhů', 'Každý okruh se samostatným čidlem a minimem.'],
+            ['Dashboard v mobilu', 'Živý diagram toku energie, grafy, historie.'],
+            ['Scény Příjezd / Odjezd', 'Předtopení nebo útlum jedním klepnutím.'],
           ].map(([nadpis, popis]) => (
-            <div class="bg-white/5 rounded-2xl p-5">
-              <div class="flex items-start gap-3">
-                <svg class="shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                <div>
-                  <div class="text-sm font-medium text-white mb-1">{nadpis}</div>
-                  <div class="text-xs text-gray-400 leading-relaxed">{popis}</div>
-                </div>
+            <div class="bg-white rounded-2xl p-5 border border-gray-100 flex gap-3">
+              <svg class="shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <div>
+                <div class="text-sm font-medium text-gray-900 mb-0.5">{nadpis}</div>
+                <div class="text-xs text-gray-500">{popis}</div>
               </div>
             </div>
           ))}
         </div>
+        <div class="text-center">
+          <a href="/funkce" class="text-sm font-medium text-amber-600 hover:text-amber-700 transition-colors">
+            Zobrazit všechny funkce →
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- Podporovaná zařízení -->
-    <section id="zarizeni" class="bg-gray-50 py-16">
-      <div class="max-w-5xl mx-auto px-6">
-        <div class="text-center mb-10">
-          <h2 class="text-3xl font-bold text-gray-900 mb-3">Podporovaná zařízení</h2>
-          <p class="text-gray-600 text-sm">Ověřeno v reálných instalacích. Další zařízení lze doplnit, pokud mají přístupná data.</p>
-        </div>
-        <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
-          {[
-            ['Tepelná čerpadla', 'MasterTherm, Siemens (RVS)'],
-            ['Řízení domu', 'TECH Sinum'],
-            ['Fotovoltaika a baterie', 'GoodWe, Solax / DZD, SMA, SolarEdge, Fronius'],
-            ['Nabíječky aut', 'go-e, GoodWe HCA'],
-            ['Auta', 'Škoda (stav baterie, cílové nabití, jízdy)'],
-            ['Vířivky', 'USSPA'],
-          ].map(([oblast, zarizeni]) => (
-            <div class="bg-white rounded-2xl p-5 border border-gray-100">
-              <div class="text-xs font-semibold text-amber-600 uppercase tracking-wider mb-2">{oblast}</div>
-              <div class="text-sm text-gray-700">{zarizeni}</div>
-            </div>
-          ))}
-        </div>
-        <p class="text-center text-xs text-gray-400 mt-6">
-          sun bee zatím nefunguje s každým tepelným čerpadlem – jen s výrobci z tabulky. Ostatní lze prověřit individuálně.
-        </p>
+    <!-- Podporovaná zařízení – přehled -->
+    <section class="max-w-5xl mx-auto px-6 py-16">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-bold text-gray-900 mb-3">Podporovaná zařízení</h2>
+        <p class="text-gray-600 text-sm">Ověřeno v reálných instalacích.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+        {[
+          ['Tepelná čerpadla', 'MasterTherm, Siemens (RVS)'],
+          ['Fotovoltaika a baterie', 'GoodWe, Solax / DZD, SMA, SolarEdge, Fronius'],
+          ['Nabíječky aut', 'go-e, GoodWe HCA'],
+          ['Auta', 'Škoda'],
+          ['Řízení domu', 'TECH Sinum'],
+          ['Vířivky', 'USSPA'],
+        ].map(([oblast, zarizeni]) => (
+          <div class="bg-gray-50 rounded-2xl p-5 border border-gray-100">
+            <div class="text-xs font-semibold text-amber-600 uppercase tracking-wider mb-2">{oblast}</div>
+            <div class="text-sm text-gray-700">{zarizeni}</div>
+          </div>
+        ))}
+      </div>
+      <div class="text-center">
+        <a href="/zarizeni" class="text-sm font-medium text-amber-600 hover:text-amber-700 transition-colors">
+          Zobrazit všechna zařízení a typy instalací →
+        </a>
       </div>
     </section>
 
     <!-- Demo -->
-    <section id="demo" class="max-w-5xl mx-auto px-6 py-20">
-      <div class="text-center mb-10">
-        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Živé demo dashboardu</h2>
-        <p class="text-gray-600 max-w-xl mx-auto">
-          Bez přihlášení, s vymyšlenými daty. Ukazuje 5 situací – ráno, plné slunce, ohřev vody, večer a noc – které se samy střídají.
+    <section id="demo" class="bg-gray-50 py-20">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="text-center mb-10">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Živé demo dashboardu</h2>
+          <p class="text-gray-600 max-w-xl mx-auto">
+            Bez přihlášení, s vymyšlenými daty. Ukazuje 5 situací – ráno, plné slunce, ohřev vody, večer a noc – které se samy střídají.
+          </p>
+        </div>
+        <div class="rounded-3xl overflow-hidden border border-gray-200 shadow-xl">
+          <iframe
+            src="https://hp-control.fly.dev/demo"
+            title="sun bee – živé demo dashboardu"
+            class="w-full"
+            style="height: 600px; border: none;"
+            loading="lazy"
+          ></iframe>
+        </div>
+        <p class="text-center text-xs text-gray-400 mt-4">
+          Demo zobrazuje letní provoz. Novější funkce (více okruhů, dvě FVE, zimní režimy) v něm zatím nejsou.
         </p>
       </div>
-      <div class="rounded-3xl overflow-hidden border border-gray-200 shadow-xl">
-        <iframe
-          src="https://hp-control.fly.dev/demo"
-          title="sun bee – živé demo dashboardu"
-          class="w-full"
-          style="height: 600px; border: none;"
-          loading="lazy"
-        ></iframe>
-      </div>
-      <p class="text-center text-xs text-gray-400 mt-4">
-        Demo zobrazuje letní provoz. Novější funkce (více okruhů, dvě FVE, zimní režimy) v něm zatím nejsou.
-      </p>
     </section>
 
     <!-- CTA -->
     <section class="bg-amber-500 py-16">
       <div class="max-w-2xl mx-auto px-6 text-center">
         <h2 class="text-3xl font-bold text-white mb-4">Máte zájem o sun bee?</h2>
-        <p class="text-amber-100 mb-8">Napište nám – probereme, jestli váš dům splňuje podmínky a jak by integrace vypadala.</p>
-        <a
-          href="mailto:info@sun-bee.cz"
-          class="inline-block bg-white text-amber-600 font-semibold px-8 py-3 rounded-xl hover:bg-amber-50 transition-colors text-sm"
-        >
-          Napsat zprávu
-        </a>
+        <p class="text-amber-100 mb-6">Napište nám – probereme, jestli váš dům splňuje podmínky a jak by integrace vypadala.</p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <a href="mailto:info@sun-bee.cz" class="inline-block bg-white text-amber-600 font-semibold px-8 py-3 rounded-xl hover:bg-amber-50 transition-colors text-sm">
+            Napsat zprávu
+          </a>
+          <a href="/faq" class="inline-block bg-amber-600 text-white font-semibold px-8 py-3 rounded-xl hover:bg-amber-700 transition-colors text-sm">
+            Časté otázky
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-gray-100 py-8">
-    <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-gray-400">
-      <div class="flex items-center gap-2">
-        <svg width="20" height="20" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="16" cy="16" r="15" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/>
-          <path d="M16 8l6 5.5V22h-4v-4h-4v4H8V13.5L16 8z" fill="#f59e0b" stroke="#f59e0b" stroke-width="0.5" stroke-linejoin="round"/>
-        </svg>
-        <span>sun bee</span>
-      </div>
-      <span>Web vytvořil <a href="https://hezkewebovky.cz" class="underline hover:text-gray-600 transition-colors">hezkewebovky.cz</a></span>
-    </div>
-  </footer>
+  <Footer />
 </Layout>

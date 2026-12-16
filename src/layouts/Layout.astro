@@ -2,12 +2,20 @@
 interface Props {
   title?: string;
   description?: string;
+  canonical?: string;
+  jsonLd?: object | object[];
 }
+
+const siteUrl = 'https://sun-bee.vercel.app';
 
 const {
   title = 'sun bee – chytré řízení domácí energetiky',
   description = 'sun bee propojuje fotovoltaiku, tepelné čerpadlo, baterii a nabíječku auta. Přebytky ze slunce ukládá jako teplo nebo nabíjí auto, místo aby se prodávaly do sítě.',
+  canonical = Astro.url.href,
+  jsonLd,
 } = Astro.props;
+
+const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
 <!doctype html>
@@ -17,11 +25,33 @@ const {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
+
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:site_name" content="sun bee" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- JSON-LD -->
+    {schemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
   </head>
   <body class="bg-white text-gray-900 antialiased">
     <slot />
