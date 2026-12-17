@@ -77,32 +77,58 @@ const jsonLd = [
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {[
-            { s: 0, label: 'Ráno: ohřev TUV', sub: 'Bojler se nahřívá z baterie + slabé FVE', img: '/demo/s0.webp' },
-            { s: 1, label: 'Solární dopoledne', sub: 'FVE plně nabíjí baterku, TUV nahřáté', img: '/demo/s1.webp' },
-            { s: 2, label: 'Auto nabíjí ze slunce', sub: 'Plná baterka, FVE + síť napájí EV', img: '/demo/s2.webp' },
-            { s: 4, label: 'Večerní vířivka', sub: 'Slunce zapadlo, vířivka topí na 38 °C', img: '/demo/s4.webp' },
-          ].map(({ s, label, sub, img }) => (
-            <a
-              href={`https://hp-control.fly.dev/demo?s=${s}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group block"
-              aria-label={`Demo: ${label}`}
-            >
-              <div class="overflow-hidden rounded-2xl mb-3" style="aspect-ratio: 1280/535;">
-                <img
-                  src={img}
-                  alt={label}
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  style="object-position: 50% 54.7%;"
+            { s: 0, label: 'Ráno: ohřev TUV', sub: 'Bojler se nahřívá z baterie + slabé FVE' },
+            { s: 1, label: 'Solární dopoledne', sub: 'FVE plně nabíjí baterku, TUV nahřáté' },
+            { s: 2, label: 'Auto nabíjí ze slunce', sub: 'Plná baterka, FVE + síť napájí EV' },
+            { s: 4, label: 'Večerní vířivka', sub: 'Slunce zapadlo, vířivka topí na 38 °C' },
+          ].map(({ s, label, sub }) => (
+            <div class="demo-tile group">
+              <div class="demo-tile-frame relative rounded-2xl overflow-hidden mb-3">
+                <iframe
+                  src={`https://hp-control.fly.dev/demo?s=${s}`}
+                  title={label}
                   loading="lazy"
-                />
+                  tabindex="-1"
+                  class="absolute pointer-events-none select-none"
+                  style="width: 1280px; height: 900px; transform-origin: top left; border: none;"
+                ></iframe>
+                <a
+                  href={`https://hp-control.fly.dev/demo?s=${s}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="absolute inset-0 flex items-center justify-center hover:bg-black/10 transition-colors"
+                  aria-label={`Demo: ${label}`}
+                >
+                  <span class="opacity-0 group-hover:opacity-100 transition-opacity bg-amber-500 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow-lg">
+                    Otevřít demo →
+                  </span>
+                </a>
               </div>
               <div class="text-gray-900 font-semibold text-sm leading-tight mb-0.5 group-hover:text-amber-600 transition-colors">{label}</div>
               <div class="text-gray-500 text-xs">{sub}</div>
-            </a>
+            </div>
           ))}
         </div>
+
+        <script is:inline>
+          // Bílá karta s diagramem v originále (1280×800): x=15–1265, y=145–680
+          var CARD_LEFT = 15, CARD_TOP = 145, CARD_W = 1250, CARD_H = 535;
+
+          function scaleDemoTiles() {
+            document.querySelectorAll('.demo-tile').forEach(function(tile) {
+              var frame = tile.querySelector('.demo-tile-frame');
+              var iframe = tile.querySelector('iframe');
+              if (!frame || !iframe) return;
+              var s = frame.clientWidth / CARD_W;
+              iframe.style.transform = 'scale(' + s + ')';
+              iframe.style.left = '-' + (CARD_LEFT * s) + 'px';
+              iframe.style.top  = '-' + (CARD_TOP  * s) + 'px';
+              frame.style.height = Math.round(CARD_H * s) + 'px';
+            });
+          }
+          scaleDemoTiles();
+          window.addEventListener('resize', scaleDemoTiles);
+        </script>
       </div>
     </section>
 
