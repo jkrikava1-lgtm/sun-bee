@@ -11,32 +11,8 @@ const current = Astro.url.pathname;
 
 <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-gray-100">
   <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-    <a href="/" class="flex items-center gap-2" aria-label="sun bee – domů">
-      <svg width="32" height="32" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="1" y="1" width="58" height="58" rx="11" fill="#ffffff" stroke="#0f172a" stroke-width="3.5"/>
-        <g transform="translate(0, 2)">
-          <g fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="30" y1="13.5" x2="30" y2="23"/>
-            <line x1="30" y1="33" x2="30" y2="41.5"/>
-            <path d="M 35 25 C 46.5 25 35 19 46.5 19"/>
-            <path d="M 35 31 C 46.5 31 35 37 46.5 37"/>
-            <path d="M 25 25 C 13.5 25 25 19 13.5 19"/>
-            <path d="M 25 31 C 13.5 31 25 37 13.5 37"/>
-          </g>
-          <path d="M 25 33 L 25 25 L 30 22 L 35 25 L 35 33 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-          <g fill="#ffffff" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="46.5" y="15.5" width="7" height="7" rx="1.5"/>
-            <rect x="6.5" y="15.5" width="7" height="7" rx="1.5"/>
-            <rect x="46.5" y="33.5" width="7" height="7" rx="1.5"/>
-            <rect x="26.5" y="41.5" width="7" height="7" rx="1.5"/>
-          </g>
-          <g fill="#fef3c7" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="26.5" y="6.5" width="7" height="7" rx="1.5"/>
-            <rect x="6.5" y="33.5" width="7" height="7" rx="1.5"/>
-          </g>
-        </g>
-      </svg>
-      <span class="font-semibold text-gray-900 tracking-tight">sun bee</span>
+    <a href="/" aria-label="sun bee – domů">
+      <img src="/logo.png" alt="sun bee – využij svoji energii" height="40" style="height: 40px; width: auto;" />
     </a>
     <nav class="hidden md:flex items-center gap-6 text-sm text-gray-600" aria-label="Hlavní navigace">
       {navLinks.map(({ href, label }) => (
