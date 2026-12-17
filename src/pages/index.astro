@@ -111,8 +111,8 @@ const jsonLd = [
         </div>
 
         <script is:inline>
-          // Bílá karta s diagramem v originále (1280×800): x=15–1265, y=145–680
-          var CARD_LEFT = 15, CARD_TOP = 145, CARD_W = 1250, CARD_H = 535;
+          // Zobrazit celý diagram se šedým pozadím appky, bez tmavého DEMO headeru (56px)
+          var CARD_LEFT = 0, CARD_TOP = 56, CARD_W = 1280, CARD_H = 644;
 
           function scaleDemoTiles() {
             document.querySelectorAll('.demo-tile').forEach(function(tile) {
