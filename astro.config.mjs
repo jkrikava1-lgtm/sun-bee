@@ -5,7 +5,7 @@ import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://www.sunbee.cz',
+  site: 'https://sunbee.cz',
   vite: {
     plugins: [tailwindcss()]
   },
