@@ -17,8 +17,8 @@ export const POST: APIRoute = async ({ request }) => {
 
   try {
     await resend.emails.send({
-      from: 'sun bee web <noreply@sun-bee.cz>',
-      to: ['info@sun-bee.cz'],
+      from: 'sun bee web <noreply@sunbee.cz>',
+      to: ['j.krikava@sunbee.cz'],
       replyTo: email,
       subject: `Zpráva z webu – ${jmeno}`,
       html: `
