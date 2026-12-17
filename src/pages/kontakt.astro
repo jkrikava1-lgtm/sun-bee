@@ -1,0 +1,138 @@
+---
+export const prerender = true;
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+---
+
+<Layout
+  title="Kontakt – sun bee"
+  description="Máte otázku nebo zájem o sun bee? Napište Jakubovi – odpovíme na vaši konkrétní situaci."
+>
+  <Header />
+
+  <main class="max-w-3xl mx-auto px-6 py-16">
+    <div class="mb-12">
+      <a href="/" class="text-sm text-gray-400 hover:text-gray-600 transition-colors">← Zpět</a>
+      <h1 class="text-4xl font-extrabold text-gray-900 mt-4 mb-4 leading-tight">Kontakt</h1>
+      <p class="text-lg text-gray-600 leading-relaxed">
+        Máte otázku nebo zájem o sun bee? Napište nám – odpovíme na vaši konkrétní situaci.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-5 gap-10">
+
+      <!-- Kontaktní info -->
+      <div class="md:col-span-2">
+        <div class="bg-gray-50 rounded-2xl p-6">
+          <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <h2 class="font-semibold text-gray-900 mb-1">Jakub</h2>
+          <p class="text-sm text-gray-500 mb-4">Autor a správce sun bee</p>
+          <a
+            href="mailto:info@sun-bee.cz"
+            class="flex items-center gap-2 text-sm text-amber-600 hover:text-amber-700 transition-colors font-medium"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            info@sun-bee.cz
+          </a>
+        </div>
+      </div>
+
+      <!-- Formulář -->
+      <div class="md:col-span-3">
+        <form id="kontakt-form" class="space-y-5">
+          <div>
+            <label for="jmeno" class="block text-sm font-medium text-gray-700 mb-1.5">Jméno</label>
+            <input
+              type="text"
+              id="jmeno"
+              name="jmeno"
+              required
+              autocomplete="name"
+              class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition"
+              placeholder="Vaše jméno"
+            />
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-700 mb-1.5">E-mail</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              autocomplete="email"
+              class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition"
+              placeholder="vas@email.cz"
+            />
+          </div>
+          <div>
+            <label for="zprava" class="block text-sm font-medium text-gray-700 mb-1.5">Zpráva</label>
+            <textarea
+              id="zprava"
+              name="zprava"
+              required
+              rows="5"
+              class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition resize-none"
+              placeholder="Napište, s čím vám můžeme pomoci…"
+            ></textarea>
+          </div>
+
+          <!-- Stav -->
+          <div id="form-error" class="hidden text-sm text-red-600 bg-red-50 px-4 py-3 rounded-xl"></div>
+          <div id="form-success" class="hidden text-sm text-green-700 bg-green-50 px-4 py-3 rounded-xl">
+            Zpráva odeslána. Brzy se ozveme.
+          </div>
+
+          <button
+            type="submit"
+            id="submit-btn"
+            class="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            Odeslat zprávu
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  const form = document.getElementById('kontakt-form') as HTMLFormElement;
+  const btn = document.getElementById('submit-btn') as HTMLButtonElement;
+  const errorEl = document.getElementById('form-error') as HTMLDivElement;
+  const successEl = document.getElementById('form-success') as HTMLDivElement;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    btn.disabled = true;
+    btn.textContent = 'Odesílám…';
+    errorEl.classList.add('hidden');
+    successEl.classList.add('hidden');
+
+    try {
+      const res = await fetch('/api/kontakt', {
+        method: 'POST',
+        body: new FormData(form),
+      });
+      const json = await res.json();
+      if (json.ok) {
+        form.reset();
+        successEl.classList.remove('hidden');
+      } else {
+        errorEl.textContent = json.error ?? 'Něco se pokazilo.';
+        errorEl.classList.remove('hidden');
+      }
+    } catch {
+      errorEl.textContent = 'Nepodařilo se odeslat zprávu. Zkuste to prosím znovu.';
+      errorEl.classList.remove('hidden');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Odeslat zprávu';
+    }
+  });
+</script>

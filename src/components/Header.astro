@@ -4,16 +4,19 @@ const navLinks = [
   { href: '/funkce', label: 'Funkce' },
   { href: '/zarizeni', label: 'Zařízení' },
   { href: '/faq', label: 'FAQ' },
+  { href: '/kontakt', label: 'Kontakt' },
 ];
 
 const current = Astro.url.pathname;
 ---
 
 <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-gray-100">
-  <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+  <div class="max-w-5xl mx-auto px-6 py-3 flex items-center justify-between">
     <a href="/" aria-label="sun bee – domů">
       <img src="/logo.png" alt="sun bee – využij svoji energii" height="56" style="height: 56px; width: auto;" />
     </a>
+
+    <!-- Desktop nav -->
     <nav class="hidden md:flex items-center gap-6 text-sm text-gray-600" aria-label="Hlavní navigace">
       {navLinks.map(({ href, label }) => (
         <a
@@ -24,11 +27,79 @@ const current = Astro.url.pathname;
         </a>
       ))}
     </nav>
-    <a
-      href="/#demo"
-      class="text-sm font-medium bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg transition-colors"
-    >
-      Živé demo
-    </a>
+
+    <div class="flex items-center gap-3">
+      <a
+        href="/#demo"
+        class="hidden md:inline-block text-sm font-medium bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg transition-colors"
+      >
+        Živé demo
+      </a>
+
+      <!-- Hamburger button -->
+      <button
+        id="menu-btn"
+        class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors"
+        aria-label="Otevřít menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg id="icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>
+        </svg>
+        <svg id="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" class="hidden">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    class="hidden md:hidden border-t border-gray-100 bg-white"
+    aria-label="Mobilní navigace"
+  >
+    <nav class="max-w-5xl mx-auto px-6 py-4 flex flex-col gap-1">
+      {navLinks.map(({ href, label }) => (
+        <a
+          href={href}
+          class={`px-3 py-2.5 rounded-lg text-sm transition-colors ${current === href ? 'bg-amber-50 text-amber-700 font-medium' : 'text-gray-700 hover:bg-gray-50'}`}
+        >
+          {label}
+        </a>
+      ))}
+      <a
+        href="/#demo"
+        class="mt-2 bg-amber-500 hover:bg-amber-600 text-white font-semibold px-4 py-2.5 rounded-lg text-sm text-center transition-colors"
+      >
+        Živé demo
+      </a>
+    </nav>
   </div>
 </header>
+
+<script>
+  const btn = document.getElementById('menu-btn') as HTMLButtonElement;
+  const menu = document.getElementById('mobile-menu') as HTMLDivElement;
+  const iconOpen = document.getElementById('icon-open') as HTMLElement;
+  const iconClose = document.getElementById('icon-close') as HTMLElement;
+
+  btn.addEventListener('click', () => {
+    const isOpen = !menu.classList.contains('hidden');
+    menu.classList.toggle('hidden', isOpen);
+    iconOpen.classList.toggle('hidden', !isOpen);
+    iconClose.classList.toggle('hidden', isOpen);
+    btn.setAttribute('aria-expanded', String(!isOpen));
+  });
+
+  // Zavřít menu při kliknutí na odkaz
+  menu.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => {
+      menu.classList.add('hidden');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
