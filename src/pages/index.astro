@@ -86,25 +86,24 @@ const jsonLd = [
               href={`https://hp-control.fly.dev/demo?s=${s}`}
               target="_blank"
               rel="noopener noreferrer"
-              class="group relative rounded-2xl overflow-hidden border border-gray-200 shadow-md hover:shadow-xl transition-shadow block aspect-[4/3]"
+              class="group block"
               aria-label={`Demo: ${label}`}
             >
-              <img
-                src={img}
-                alt={label}
-                class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
-                loading="lazy"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
-              <div class="absolute bottom-0 left-0 right-0 p-4">
-                <div class="text-white font-semibold text-sm leading-tight mb-0.5">{label}</div>
-                <div class="text-white/70 text-xs">{sub}</div>
+              <div class="relative rounded-2xl overflow-hidden border border-gray-200 shadow-md group-hover:shadow-xl transition-shadow aspect-[4/3] mb-3">
+                <img
+                  src={img}
+                  alt={label}
+                  class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                  loading="lazy"
+                />
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+                  <span class="opacity-0 group-hover:opacity-100 transition-opacity bg-amber-500 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow-lg">
+                    Otevřít demo →
+                  </span>
+                </div>
               </div>
-              <div class="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
-                <span class="bg-amber-500 text-white text-xs font-medium px-2.5 py-1 rounded-full">
-                  Otevřít demo →
-                </span>
-              </div>
+              <div class="text-gray-900 font-semibold text-sm leading-tight mb-0.5 group-hover:text-amber-600 transition-colors">{label}</div>
+              <div class="text-gray-500 text-xs">{sub}</div>
             </a>
           ))}
         </div>
