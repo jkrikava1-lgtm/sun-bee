@@ -83,7 +83,7 @@ const jsonLd = [
             { s: 4, label: 'Večerní vířivka', sub: 'Slunce zapadlo, vířivka topí na 38 °C' },
           ].map(({ s, label, sub }) => (
             <div class="demo-tile group">
-              <div class="demo-tile-frame relative rounded-2xl overflow-hidden mb-3">
+              <div class="demo-tile-frame relative rounded-2xl overflow-hidden mb-3 shadow-lg">
                 <iframe
                   src={`https://hp-control.fly.dev/demo?s=${s}`}
                   title={label}
