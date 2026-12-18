@@ -26,7 +26,7 @@ const current = Astro.url.pathname;
       {navLinks.map(({ href, label }) => (
         <a
           href={href}
-          class={`text-sm transition-colors duration-300 ${current === href ? 'text-gray-900 font-medium' : 'text-gray-600 hover:text-gray-900'}`}
+          class={`text-xs tracking-widest uppercase transition-colors duration-300 ${current === href ? 'text-gray-900 font-medium' : 'text-gray-600 hover:text-gray-900'}`}
         >
           {label}
         </a>
