@@ -10,33 +10,39 @@ const navLinks = [
 const current = Astro.url.pathname;
 ---
 
-<header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-gray-100">
-  <div class="max-w-5xl mx-auto px-6 py-3 flex items-center justify-between">
-    <a href="/" aria-label="sun bee – domů">
-      <img src="/logo.png" alt="sun bee – využij svoji energii" height="56" style="height: 56px; width: auto;" />
+<header class="fixed top-0 left-0 right-0 z-50 pt-3 md:pt-4 transition-all duration-500 ease-out" id="navbar">
+  <div
+    id="navbar-inner"
+    class="transition-all duration-500 ease-out mx-auto flex items-center justify-between"
+    style="max-width: 1024px; padding: 10px 24px; border-radius: 0px; background: transparent; border: 1px solid transparent;"
+  >
+    <!-- Logo -->
+    <a href="/" aria-label="sun bee – domů" class="flex-shrink-0" id="nav-logo">
+      <img src="/logo.png" alt="sun bee" id="nav-logo-img" style="height: 48px; width: auto; transition: height 0.5s ease-out;" />
     </a>
 
     <!-- Desktop nav -->
-    <nav class="hidden md:flex items-center gap-6 text-sm text-gray-600" aria-label="Hlavní navigace">
+    <nav class="hidden md:flex items-center gap-6" aria-label="Hlavní navigace">
       {navLinks.map(({ href, label }) => (
         <a
           href={href}
-          class={`hover:text-gray-900 transition-colors ${current === href ? 'text-gray-900 font-medium' : ''}`}
+          class={`text-sm transition-colors duration-300 ${current === href ? 'text-gray-900 font-medium' : 'text-gray-600 hover:text-gray-900'}`}
         >
           {label}
         </a>
       ))}
     </nav>
 
-    <div class="flex items-center gap-3">
+    <!-- CTA + hamburger -->
+    <div class="flex items-center gap-2">
       <a
         href="/#demo"
-        class="hidden md:inline-block text-sm font-medium bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg transition-colors"
+        class="hidden md:inline-block text-xs font-semibold tracking-wide bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-full transition-colors duration-300"
+        id="nav-cta"
       >
         Živé demo
       </a>
 
-      <!-- Hamburger button -->
       <button
         id="menu-btn"
         class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors"
@@ -57,21 +63,22 @@ const current = Astro.url.pathname;
   <!-- Mobile menu -->
   <div
     id="mobile-menu"
-    class="hidden md:hidden border-t border-gray-100 bg-white"
+    class="hidden md:hidden mt-2 mx-3 rounded-2xl border border-gray-200"
+    style="background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);"
     aria-label="Mobilní navigace"
   >
-    <nav class="max-w-5xl mx-auto px-6 py-4 flex flex-col gap-1">
+    <nav class="px-4 py-4 flex flex-col gap-1">
       {navLinks.map(({ href, label }) => (
         <a
           href={href}
-          class={`px-3 py-2.5 rounded-lg text-sm transition-colors ${current === href ? 'bg-amber-50 text-amber-700 font-medium' : 'text-gray-700 hover:bg-gray-50'}`}
+          class={`px-3 py-2.5 rounded-xl text-sm transition-colors ${current === href ? 'bg-amber-50 text-amber-700 font-medium' : 'text-gray-700 hover:bg-gray-50'}`}
         >
           {label}
         </a>
       ))}
       <a
         href="/#demo"
-        class="mt-2 bg-amber-500 hover:bg-amber-600 text-white font-semibold px-4 py-2.5 rounded-lg text-sm text-center transition-colors"
+        class="mt-2 bg-amber-500 hover:bg-amber-600 text-white font-semibold px-4 py-2.5 rounded-xl text-sm text-center transition-colors"
       >
         Živé demo
       </a>
@@ -80,12 +87,55 @@ const current = Astro.url.pathname;
 </header>
 
 <script>
+  const navbar = document.getElementById('navbar') as HTMLElement;
+  const inner = document.getElementById('navbar-inner') as HTMLElement;
+  const logoImg = document.getElementById('nav-logo-img') as HTMLImageElement;
+
+  const isMobile = () => window.innerWidth < 768;
+  let scrolled = false;
+
+  function updateNav() {
+    const isScrolled = window.scrollY > 60;
+    if (isScrolled === scrolled) return;
+    scrolled = isScrolled;
+
+    const mobile = isMobile();
+
+    if (isScrolled) {
+      inner.style.maxWidth = mobile ? '360px' : '800px';
+      inner.style.padding = mobile ? '10px 14px' : '10px 20px';
+      inner.style.borderRadius = '100px';
+      inner.style.background = 'rgba(255,255,255,0.85)';
+      inner.style.backdropFilter = 'blur(20px)';
+      (inner.style as any).webkitBackdropFilter = 'blur(20px)';
+      inner.style.border = '1px solid rgba(0,0,0,0.07)';
+      inner.style.boxShadow = '0 4px 24px rgba(0,0,0,0.10)';
+      if (logoImg) logoImg.style.height = mobile ? '28px' : '32px';
+      navbar.style.paddingTop = mobile ? '8px' : '8px';
+    } else {
+      inner.style.maxWidth = '1024px';
+      inner.style.padding = mobile ? '10px 16px' : '10px 24px';
+      inner.style.borderRadius = '0px';
+      inner.style.background = 'transparent';
+      inner.style.backdropFilter = 'none';
+      (inner.style as any).webkitBackdropFilter = 'none';
+      inner.style.border = '1px solid transparent';
+      inner.style.boxShadow = 'none';
+      if (logoImg) logoImg.style.height = mobile ? '40px' : '48px';
+      navbar.style.paddingTop = mobile ? '12px' : '16px';
+    }
+  }
+
+  window.addEventListener('scroll', updateNav, { passive: true });
+  window.addEventListener('resize', () => { scrolled = !scrolled; updateNav(); }, { passive: true });
+
+  // Mobile menu
   const btn = document.getElementById('menu-btn') as HTMLButtonElement;
   const menu = document.getElementById('mobile-menu') as HTMLDivElement;
   const iconOpen = document.getElementById('icon-open') as HTMLElement;
   const iconClose = document.getElementById('icon-close') as HTMLElement;
 
-  btn.addEventListener('click', () => {
+  btn?.addEventListener('click', () => {
     const isOpen = !menu.classList.contains('hidden');
     menu.classList.toggle('hidden', isOpen);
     iconOpen.classList.toggle('hidden', !isOpen);
@@ -93,8 +143,7 @@ const current = Astro.url.pathname;
     btn.setAttribute('aria-expanded', String(!isOpen));
   });
 
-  // Zavřít menu při kliknutí na odkaz
-  menu.querySelectorAll('a').forEach((a) => {
+  menu?.querySelectorAll('a').forEach((a) => {
     a.addEventListener('click', () => {
       menu.classList.add('hidden');
       iconOpen.classList.remove('hidden');
