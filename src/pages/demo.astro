@@ -16,19 +16,16 @@ const installations = [
     name: 'Čistá v Krkonoších',
     desc: 'FVE + tepelné čerpadlo + baterie',
     url: 'https://hp-cista.fly.dev/',
-    img: '/projects/hp-cista.webp',
   },
   {
     name: 'Levousy',
-    desc: 'FVE + TČ + baterie + EV nabíjení',
+    desc: 'Tepelné čerpadlo + denní plánování',
     url: 'https://hp-marek.fly.dev/',
-    img: '/projects/hp-marek.webp',
   },
   {
     name: 'Vrbice',
     desc: 'FVE + tepelné čerpadlo + baterie',
     url: 'https://hp-cerny.fly.dev/',
-    img: '/projects/hp-cerny.webp',
   },
 ];
 ---
@@ -147,26 +144,32 @@ const installations = [
           <p class="text-gray-500 text-sm">Reálné instalace sun bee — každá běží nepřetržitě.</p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {installations.map(({ name, desc, url, img }) => (
-            <a
-              href={url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-md transition-shadow"
-            >
-              <div class="aspect-[16/9] overflow-hidden bg-gray-100">
-                <img
-                  src={img}
-                  alt={name}
-                  class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+          {installations.map(({ name, desc, url }) => (
+            <div class="demo-tile group">
+              <div class="demo-tile-frame relative rounded-2xl overflow-hidden mb-3 bg-white border border-gray-200 shadow-sm">
+                <iframe
+                  src={`${url}demo`}
+                  title={name}
                   loading="lazy"
-                />
+                  tabindex="-1"
+                  class="absolute pointer-events-none select-none"
+                  style="width: 1280px; height: 900px; transform-origin: top left; border: none;"
+                ></iframe>
+                <a
+                  href={`${url}demo`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="absolute inset-0 flex items-center justify-center hover:bg-black/5 transition-colors"
+                  aria-label={`Demo: ${name}`}
+                >
+                  <span class="opacity-0 group-hover:opacity-100 transition-opacity bg-amber-500 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow">
+                    Otevřít →
+                  </span>
+                </a>
               </div>
-              <div class="p-4">
-                <div class="font-semibold text-sm text-gray-900 mb-0.5 group-hover:text-amber-600 transition-colors">{name}</div>
-                <div class="text-xs text-gray-400">{desc}</div>
-              </div>
-            </a>
+              <div class="text-gray-900 font-semibold text-sm leading-tight mb-0.5 group-hover:text-amber-600 transition-colors">{name}</div>
+              <div class="text-gray-400 text-xs">{desc}</div>
+            </div>
           ))}
         </div>
       </div>
