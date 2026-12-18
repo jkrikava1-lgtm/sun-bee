@@ -1,0 +1,201 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const scenarios = [
+  { s: 0, label: 'Ráno: ohřev TUV',       sub: 'TČ bere z baterie — FVE teprve vstává' },
+  { s: 1, label: 'Solární dopoledne',      sub: 'FVE nabíjí baterku, TUV nahřáté' },
+  { s: 2, label: 'Auto nabíjí ze slunce',  sub: 'FVE peak + síť nabíjí EV, baterka plná' },
+  { s: 3, label: 'Vířivka ze slunce',      sub: 'Přebytky FVE ohřívají vířivku, auto nabito' },
+  { s: 4, label: 'Večer: baterka zásobuje', sub: 'Slunce zapadlo — baterie ze dne pokrývá základ' },
+];
+
+const projects = [
+  {
+    name: 'hezkewebovky.cz',
+    desc: 'Portfolio webu pro tvorbu moderních stránek',
+    url: 'https://hezkewebovky.cz',
+    img: '/projects/hezkewebovky.webp',
+  },
+  {
+    name: 'uspornevytapeni.cz',
+    desc: 'Kalkulátor úspor tepelných čerpadel',
+    url: 'https://uspornevytapeni.cz',
+    img: '/projects/uspornevytapeni.webp',
+  },
+  {
+    name: 'fajnpracevnovaci.cz',
+    desc: 'Recruitingový web pro Feinmetall CZ',
+    url: 'https://fajnpracevnovaci.cz',
+    img: '/projects/fajnpracevnovaci.webp',
+  },
+  {
+    name: 'topgranite.cz',
+    desc: 'Web pro kamenickou firmu Top Granite',
+    url: 'https://topgranite.cz',
+    img: '/projects/topgranite.webp',
+  },
+  {
+    name: 'unionpower.cz',
+    desc: 'Firemní web lisovny plastů Union Power',
+    url: 'https://unionpower.cz',
+    img: '/projects/unionpower.webp',
+  },
+  {
+    name: 'cateringzraje.cz',
+    desc: 'Catering web s nabídkou jídel a kontaktem',
+    url: 'https://cateringzraje.cz',
+    img: '/projects/cateringzraje.webp',
+  },
+  {
+    name: 'batmetal.cz',
+    desc: 'Web pro lisovnu a kontrolu dílů Batmetal',
+    url: 'https://batmetal.vercel.app',
+    img: '/projects/batmetal.webp',
+  },
+];
+---
+
+<Layout
+  title="Živé demo — sun bee"
+  description="Živé demo dashboardu sun bee — sleduj energetiku domu v reálném čase. Bez přihlášení, s vymyšlenými daty."
+>
+  <Header />
+  <main class="pt-28 pb-20">
+
+    <!-- Demo dashboardu -->
+    <section class="max-w-5xl mx-auto px-6 mb-20">
+      <div class="mb-8">
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">Živé demo dashboardu</h1>
+        <p class="text-gray-500 text-sm">Reálný denní příběh — klikni na situaci a prozkoumej ji v detailu.</p>
+      </div>
+
+      <!-- 5 scénářů: 2+2+1 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
+        {scenarios.slice(0, 4).map(({ s, label, sub }) => (
+          <div class="demo-tile group">
+            <div class="demo-tile-frame relative rounded-2xl overflow-hidden mb-3 bg-white border border-gray-200 shadow-sm">
+              <iframe
+                src={`https://hp-control.fly.dev/demo?s=${s}`}
+                title={label}
+                loading="lazy"
+                tabindex="-1"
+                class="absolute pointer-events-none select-none"
+                style="width: 1280px; height: 900px; transform-origin: top left; border: none;"
+              ></iframe>
+              <a
+                href={`https://hp-control.fly.dev/demo?s=${s}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="absolute inset-0 flex items-center justify-center hover:bg-black/5 transition-colors"
+                aria-label={`Demo: ${label}`}
+              >
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity bg-amber-500 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow">
+                  Otevřít demo →
+                </span>
+              </a>
+            </div>
+            <div class="text-gray-900 font-semibold text-sm leading-tight mb-0.5 group-hover:text-amber-600 transition-colors">{label}</div>
+            <div class="text-gray-400 text-xs">{sub}</div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Poslední scénář na plnou šířku (2 sloupce) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        {scenarios.slice(4).map(({ s, label, sub }) => (
+          <div class="demo-tile group">
+            <div class="demo-tile-frame relative rounded-2xl overflow-hidden mb-3 bg-white border border-gray-200 shadow-sm">
+              <iframe
+                src={`https://hp-control.fly.dev/demo?s=${s}`}
+                title={label}
+                loading="lazy"
+                tabindex="-1"
+                class="absolute pointer-events-none select-none"
+                style="width: 1280px; height: 900px; transform-origin: top left; border: none;"
+              ></iframe>
+              <a
+                href={`https://hp-control.fly.dev/demo?s=${s}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="absolute inset-0 flex items-center justify-center hover:bg-black/5 transition-colors"
+                aria-label={`Demo: ${label}`}
+              >
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity bg-amber-500 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow">
+                  Otevřít demo →
+                </span>
+              </a>
+            </div>
+            <div class="text-gray-900 font-semibold text-sm leading-tight mb-0.5 group-hover:text-amber-600 transition-colors">{label}</div>
+            <div class="text-gray-400 text-xs">{sub}</div>
+          </div>
+        ))}
+        <!-- CTA buňka -->
+        <a
+          href="https://hp-control.fly.dev/demo"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-amber-200 bg-amber-50 hover:bg-amber-100 transition-colors p-8 text-center group"
+        >
+          <div class="text-amber-500 text-3xl mb-3">↗</div>
+          <div class="text-amber-700 font-semibold text-sm mb-1">Otevřít celé demo</div>
+          <div class="text-amber-500 text-xs">hp-control.fly.dev/demo</div>
+        </a>
+      </div>
+
+      <script is:inline>
+        var CARD_LEFT = 32, CARD_TOP = 154, CARD_W = 1216, CARD_H = 520;
+        function scaleDemoTiles() {
+          document.querySelectorAll('.demo-tile').forEach(function(tile) {
+            var frame = tile.querySelector('.demo-tile-frame');
+            var iframe = tile.querySelector('iframe');
+            if (!frame || !iframe) return;
+            var s = frame.clientWidth / CARD_W;
+            iframe.style.transform = 'scale(' + s + ')';
+            iframe.style.left = '-' + (CARD_LEFT * s) + 'px';
+            iframe.style.top  = '-' + (CARD_TOP  * s) + 'px';
+            frame.style.height = Math.round(CARD_H * s) + 'px';
+          });
+        }
+        scaleDemoTiles();
+        window.addEventListener('resize', scaleDemoTiles);
+      </script>
+    </section>
+
+    <!-- Ostatní projekty -->
+    <section class="bg-gray-50 py-16">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="mb-8">
+          <h2 class="text-2xl font-bold text-gray-900 mb-2">Ostatní projekty</h2>
+          <p class="text-gray-500 text-sm">Weby a aplikace ze stejné dílny.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {projects.map(({ name, desc, url, img }) => (
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-md transition-shadow"
+            >
+              <div class="aspect-[16/9] overflow-hidden bg-gray-100">
+                <img
+                  src={img}
+                  alt={name}
+                  class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-4">
+                <div class="font-semibold text-sm text-gray-900 mb-0.5 group-hover:text-amber-600 transition-colors">{name}</div>
+                <div class="text-xs text-gray-400">{desc}</div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <Footer />
+</Layout>
