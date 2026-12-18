@@ -105,11 +105,11 @@ const current = Astro.url.pathname;
       inner.style.maxWidth = mobile ? '360px' : '800px';
       inner.style.padding = mobile ? '10px 14px' : '10px 20px';
       inner.style.borderRadius = '100px';
-      inner.style.background = 'rgba(255,255,255,0.04)';
-      inner.style.backdropFilter = 'blur(20px)';
-      (inner.style as any).webkitBackdropFilter = 'blur(20px)';
-      inner.style.border = '1px solid rgba(255,255,255,0.25)';
-      inner.style.boxShadow = '0 4px 24px rgba(0,0,0,0.08)';
+      inner.style.background = 'transparent';
+      inner.style.backdropFilter = 'none';
+      (inner.style as any).webkitBackdropFilter = 'none';
+      inner.style.border = '1px solid rgba(0,0,0,0.10)';
+      inner.style.boxShadow = 'none';
       if (logoImg) logoImg.style.height = mobile ? '28px' : '32px';
       navbar.style.paddingTop = mobile ? '8px' : '8px';
     } else {
