@@ -11,48 +11,24 @@ const scenarios = [
   { s: 4, label: 'Večer: baterka zásobuje', sub: 'Slunce zapadlo — baterie ze dne pokrývá základ' },
 ];
 
-const projects = [
+const installations = [
   {
-    name: 'hezkewebovky.cz',
-    desc: 'Portfolio webu pro tvorbu moderních stránek',
-    url: 'https://hezkewebovky.cz',
-    img: '/projects/hezkewebovky.webp',
+    name: 'Čistá v Krkonoších',
+    desc: 'FVE + tepelné čerpadlo + baterie',
+    url: 'https://hp-cista.fly.dev/',
+    img: '/projects/hp-cista.webp',
   },
   {
-    name: 'uspornevytapeni.cz',
-    desc: 'Kalkulátor úspor tepelných čerpadel',
-    url: 'https://uspornevytapeni.cz',
-    img: '/projects/uspornevytapeni.webp',
+    name: 'Levousy',
+    desc: 'FVE + TČ + baterie + EV nabíjení',
+    url: 'https://hp-marek.fly.dev/',
+    img: '/projects/hp-marek.webp',
   },
   {
-    name: 'fajnpracevnovaci.cz',
-    desc: 'Recruitingový web pro Feinmetall CZ',
-    url: 'https://fajnpracevnovaci.cz',
-    img: '/projects/fajnpracevnovaci.webp',
-  },
-  {
-    name: 'topgranite.cz',
-    desc: 'Web pro kamenickou firmu Top Granite',
-    url: 'https://topgranite.cz',
-    img: '/projects/topgranite.webp',
-  },
-  {
-    name: 'unionpower.cz',
-    desc: 'Firemní web lisovny plastů Union Power',
-    url: 'https://unionpower.cz',
-    img: '/projects/unionpower.webp',
-  },
-  {
-    name: 'cateringzraje.cz',
-    desc: 'Catering web s nabídkou jídel a kontaktem',
-    url: 'https://cateringzraje.cz',
-    img: '/projects/cateringzraje.webp',
-  },
-  {
-    name: 'batmetal.cz',
-    desc: 'Web pro lisovnu a kontrolu dílů Batmetal',
-    url: 'https://batmetal.vercel.app',
-    img: '/projects/batmetal.webp',
+    name: 'Vrbice',
+    desc: 'FVE + tepelné čerpadlo + baterie',
+    url: 'https://hp-cerny.fly.dev/',
+    img: '/projects/hp-cerny.webp',
   },
 ];
 ---
@@ -167,11 +143,11 @@ const projects = [
     <section class="bg-gray-50 py-16">
       <div class="max-w-5xl mx-auto px-6">
         <div class="mb-8">
-          <h2 class="text-2xl font-bold text-gray-900 mb-2">Ostatní projekty</h2>
-          <p class="text-gray-500 text-sm">Weby a aplikace ze stejné dílny.</p>
+          <h2 class="text-2xl font-bold text-gray-900 mb-2">Nasazeno u zákazníků</h2>
+          <p class="text-gray-500 text-sm">Reálné instalace sun bee — každá běží nepřetržitě.</p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {projects.map(({ name, desc, url, img }) => (
+          {installations.map(({ name, desc, url, img }) => (
             <a
               href={url}
               target="_blank"
