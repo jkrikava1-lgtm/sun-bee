@@ -46,9 +46,8 @@ const installations = [
                 <div class="text-gray-400 text-xs">Načítám&hellip;</div>
               </div>
               <iframe
-                src={`${BASE}/demo_embed?s=${s}`}
+                data-src={`${BASE}/demo_embed?s=${s}`}
                 title={label}
-                loading="eager"
                 tabindex="-1"
                 class="absolute pointer-events-none select-none"
                 style="width:720px;height:720px;transform-origin:top left;border:none;"
@@ -88,9 +87,8 @@ const installations = [
                   <div class="text-gray-400 text-xs">Načítám&hellip;</div>
                 </div>
                 <iframe
-                  src={`${url}demo_embed`}
+                  data-src={`${url}demo_embed`}
                   title={name}
-                  loading="eager"
                   tabindex="-1"
                   class="absolute pointer-events-none select-none"
                   style={`width:${embedW}px;height:${embedH}px;transform-origin:top left;border:none;`}
@@ -120,55 +118,59 @@ const installations = [
 </Layout>
 
 <script is:inline>
-  var DEF_LEFT = 32, DEF_TOP = 154, DEF_W = 1216, DEF_H = 520;
   function scaleDemoTiles() {
-    document.querySelectorAll('.demo-tile').forEach(function(tile) {
+    document.querySelectorAll('.demo-tile[data-embed-w]').forEach(function(tile) {
       var frame = tile.querySelector('.demo-tile-frame');
       var iframe = tile.querySelector('iframe');
       if (!frame || !iframe) return;
       var eW = parseInt(tile.dataset.embedW, 10);
       var eH = parseInt(tile.dataset.embedH, 10);
-      if (eW && eH) {
-        // embed mode — iframe obsahuje jen diagram, žádný crop
-        var s = frame.clientWidth / eW;
-        iframe.style.width  = eW + 'px';
-        iframe.style.height = eH + 'px';
-        iframe.style.transform = 'scale(' + s + ')';
-        iframe.style.left = '0px';
-        iframe.style.top  = '0px';
-        frame.style.height = Math.round(eH * s) + 'px';
-      } else {
-        // legacy crop mode
-        var cTop  = parseInt(tile.dataset.cardTop,  10) || DEF_TOP;
-        var cH    = parseInt(tile.dataset.cardH,    10) || DEF_H;
-        var cW    = parseInt(tile.dataset.cardW,    10) || DEF_W;
-        var cLeft = parseInt(tile.dataset.cardLeft, 10) || DEF_LEFT;
-        var s = frame.clientWidth / cW;
-        iframe.style.width  = '1280px';
-        iframe.style.height = '900px';
-        iframe.style.transform = 'scale(' + s + ')';
-        iframe.style.left = '-' + (cLeft * s) + 'px';
-        iframe.style.top  = '-' + (cTop  * s) + 'px';
-        frame.style.height = Math.round(cH * s) + 'px';
-      }
+      var s = frame.clientWidth / eW;
+      iframe.style.width  = eW + 'px';
+      iframe.style.height = eH + 'px';
+      iframe.style.transform = 'scale(' + s + ')';
+      iframe.style.left = '0px';
+      iframe.style.top  = '0px';
+      frame.style.height = Math.round(eH * s) + 'px';
     });
   }
   document.addEventListener('DOMContentLoaded', scaleDemoTiles);
   window.addEventListener('resize', scaleDemoTiles);
 
   document.addEventListener('DOMContentLoaded', function() {
-    document.querySelectorAll('.demo-tile[data-embed-w], .demo-tile[data-card-top]').forEach(function(tile) {
+    var tiles = document.querySelectorAll('.demo-tile[data-embed-w]');
+
+    function loadTile(tile) {
       var iframe = tile.querySelector('iframe');
       var loader = tile.querySelector('.tile-loader');
-      if (!iframe || !loader) return;
-      iframe.addEventListener('load', function() {
-        setTimeout(function() {
-          loader.style.transition = 'opacity 0.5s';
-          loader.style.opacity = '0';
-          setTimeout(function() { loader.style.display = 'none'; }, 500);
-        }, 3000);
-      });
-    });
+      if (!iframe || iframe.src) return; // already loading
+      var src = iframe.dataset.src;
+      if (!src) return;
+      if (loader) {
+        iframe.addEventListener('load', function() {
+          setTimeout(function() {
+            loader.style.transition = 'opacity 0.5s';
+            loader.style.opacity = '0';
+            setTimeout(function() { loader.style.display = 'none'; }, 500);
+          }, 3000);
+        });
+      }
+      iframe.src = src;
+    }
+
+    if ('IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) {
+            loadTile(e.target);
+            obs.unobserve(e.target);
+          }
+        });
+      }, { rootMargin: '200px' });
+      tiles.forEach(function(tile) { obs.observe(tile); });
+    } else {
+      tiles.forEach(loadTile);
+    }
   });
 </script>
 
