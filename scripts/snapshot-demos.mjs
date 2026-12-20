@@ -10,6 +10,8 @@
 // Výsledek: src/data/demo-snapshots.json, který čte src/pages/demo.astro.
 //
 // Spuštění: npm run snapshots   (CHROME=/cesta/k/chrome pro jiný prohlížeč)
+//   SNAP_ONLY=levousy            → přegeneruje jen vybrané (čárkou), ostatní zůstanou
+//   SNAP_URL_LEVOUSY=http://…    → jiný zdroj pro daný snímek (např. lokálně spuštěná appka)
 
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -123,8 +125,11 @@ async function snapshot({ id, url }) {
   return { id, source: url, html: markup, css };
 }
 
-const results = {};
+const only = process.env.SNAP_ONLY ? process.env.SNAP_ONLY.split(',') : null;
+const results = only && fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')).snapshots : {};
 for (const s of SNAPSHOTS) {
+  if (only && !only.includes(s.id)) continue;
+  s.url = process.env[`SNAP_URL_${s.id.replace(/-/g, '_').toUpperCase()}`] || s.url;
   process.stdout.write(`${s.id} … `);
   const r = await snapshot(s);
   results[s.id] = r;
