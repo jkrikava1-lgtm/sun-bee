@@ -2,8 +2,12 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+// Diagramy jsou předgenerované (npm run snapshots) → stránka se načte celá najednou, bez iframů a fly.io.
+import data from '../data/demo-snapshots.json';
 
 const BASE = 'https://hp-control.fly.dev';
+const snaps = data.snapshots as Record<string, { html: string; css: string }>;
+const allCss = Object.values(snaps).map((x) => x.css).join('\n');
 
 const scenarios = [
   { s: 0, label: 'Ráno: ohřev TUV',         sub: 'TČ bere z baterie — FVE teprve vstává' },
@@ -14,9 +18,9 @@ const scenarios = [
 ];
 
 const installations = [
-  { name: 'Levousy',            desc: 'Tepelné čerpadlo + denní plánování', url: 'https://hp-marek.fly.dev/', embedW: 600, embedH: 600 },
-  { name: 'Vrbice',             desc: 'FVE + tepelné čerpadlo + baterie', url: 'https://hp-cerny.fly.dev/', embedW: 500, embedH: 500 },
-  { name: 'Čistá v Krkonoších', desc: 'FVE + tepelné čerpadlo + baterie', url: 'https://hp-cista.fly.dev/', embedW: 760, embedH: 760 },
+  { id: 'levousy', name: 'Levousy',            desc: 'Tepelné čerpadlo + denní plánování', url: 'https://hp-marek.fly.dev/', embedW: 600 },
+  { id: 'vrbice',  name: 'Vrbice',             desc: 'FVE + tepelné čerpadlo + baterie', url: 'https://hp-cerny.fly.dev/', embedW: 500 },
+  { id: 'cista',   name: 'Čistá v Krkonoších', desc: 'FVE + tepelné čerpadlo + baterie', url: 'https://hp-cista.fly.dev/', embedW: 760 },
 ];
 ---
 
@@ -39,19 +43,9 @@ const installations = [
     <section class="max-w-6xl mx-auto px-6 mb-20">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
         {scenarios.map(({ s, label, sub }) => (
-          <div class="demo-tile group" data-embed-w="600" data-embed-h="600">
+          <div class="demo-tile group">
             <div class="demo-tile-frame relative rounded-2xl overflow-hidden mb-3 bg-white border border-gray-200 shadow-sm">
-              <div class="tile-loader absolute inset-0 z-10 flex flex-col items-center justify-center bg-gray-50 rounded-2xl">
-                <div class="w-5 h-5 border-2 border-amber-400 border-t-transparent rounded-full mb-2" style="animation: spin 0.8s linear infinite;"></div>
-                <div class="text-gray-400 text-xs">Načítám&hellip;</div>
-              </div>
-              <iframe
-                data-src={`${BASE}/demo_embed?s=${s}`}
-                title={label}
-                tabindex="-1"
-                class="absolute pointer-events-none select-none"
-                style="width:600px;height:600px;transform-origin:top left;border:none;"
-              ></iframe>
+              <div class={`sbd sbd-home-${s}`} data-w="600" set:html={snaps[`home-${s}`].html}></div>
               <a
                 href={`${BASE}/demo?s=${s}`}
                 target="_blank"
@@ -76,23 +70,13 @@ const installations = [
       <div class="max-w-6xl mx-auto px-6">
         <div class="mb-8">
           <h2 class="text-2xl font-bold text-gray-900 mb-2">Nasazeno u zákazníků</h2>
-          <p class="text-gray-500 text-sm">Reálné instalace sun bee — každá běží nepřetržitě.</p>
+          <p class="text-gray-500 text-sm">Reálné instalace sun bee — každá běží nepřetržitě. Diagramy ukazují ukázková data.</p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {installations.map(({ name, desc, url, embedW, embedH }) => (
-            <div class="demo-tile group" data-embed-w={embedW} data-embed-h={embedH}>
+          {installations.map(({ id, name, desc, url, embedW }) => (
+            <div class="demo-tile group">
               <div class="demo-tile-frame relative rounded-2xl overflow-hidden mb-3 bg-white border border-gray-200 shadow-sm">
-                <div class="tile-loader absolute inset-0 z-10 flex flex-col items-center justify-center bg-gray-50 rounded-2xl">
-                  <div class="w-5 h-5 border-2 border-amber-400 border-t-transparent rounded-full mb-2" style="animation: spin 0.8s linear infinite;"></div>
-                  <div class="text-gray-400 text-xs">Načítám&hellip;</div>
-                </div>
-                <iframe
-                  data-src={`${url}demo_embed`}
-                  title={name}
-                  tabindex="-1"
-                  class="absolute pointer-events-none select-none"
-                  style={`width:${embedW}px;height:${embedH}px;transform-origin:top left;border:none;`}
-                ></iframe>
+                <div class={`sbd sbd-${id}`} data-w={embedW} set:html={snaps[id].html}></div>
                 <a
                   href={`${url}demo`}
                   target="_blank"
@@ -117,63 +101,24 @@ const installations = [
   <Footer />
 </Layout>
 
+<style is:inline set:html={allCss}></style>
+<style is:inline>
+  .sbd { position: absolute; left: 0; top: 0; transform-origin: top left; text-align: left;
+         font-family: 'Inter', system-ui, sans-serif; color: #0f172a; line-height: normal; }
+  .sbd svg { display: block; }
+</style>
+
 <script is:inline>
-  function scaleDemoTiles() {
-    document.querySelectorAll('.demo-tile[data-embed-w]').forEach(function(tile) {
-      var frame = tile.querySelector('.demo-tile-frame');
-      var iframe = tile.querySelector('iframe');
-      if (!frame || !iframe) return;
-      var eW = parseInt(tile.dataset.embedW, 10);
-      var eH = parseInt(tile.dataset.embedH, 10);
-      var s = frame.clientWidth / eW;
-      iframe.style.width  = eW + 'px';
-      iframe.style.height = eH + 'px';
-      iframe.style.transform = 'scale(' + s + ')';
-      iframe.style.left = '0px';
-      iframe.style.top  = '0px';
-      frame.style.height = Math.round(eH * s) + 'px';
+  // Snímek je vykreslený v pevné šířce (data-w) → zmenšit na šířku dlaždice, výška podle obsahu.
+  function fitDemoTiles() {
+    document.querySelectorAll('.sbd[data-w]').forEach(function (el) {
+      var w = parseInt(el.dataset.w, 10), frame = el.parentElement, s = frame.clientWidth / w;
+      el.style.width = w + 'px';
+      el.style.transform = 'scale(' + s + ')';
+      frame.style.height = Math.ceil(el.offsetHeight * s) + 'px';
     });
   }
-  document.addEventListener('DOMContentLoaded', scaleDemoTiles);
-  window.addEventListener('resize', scaleDemoTiles);
-
-  document.addEventListener('DOMContentLoaded', function() {
-    var tiles = document.querySelectorAll('.demo-tile[data-embed-w]');
-
-    function loadTile(tile) {
-      var iframe = tile.querySelector('iframe');
-      var loader = tile.querySelector('.tile-loader');
-      if (!iframe || iframe.src) return; // already loading
-      var src = iframe.dataset.src;
-      if (!src) return;
-      if (loader) {
-        iframe.addEventListener('load', function() {
-          setTimeout(function() {
-            loader.style.transition = 'opacity 0.5s';
-            loader.style.opacity = '0';
-            setTimeout(function() { loader.style.display = 'none'; }, 500);
-          }, 3000);
-        });
-      }
-      iframe.src = src;
-    }
-
-    if ('IntersectionObserver' in window) {
-      var obs = new IntersectionObserver(function(entries) {
-        entries.forEach(function(e) {
-          if (e.isIntersecting) {
-            loadTile(e.target);
-            obs.unobserve(e.target);
-          }
-        });
-      }, { rootMargin: '200px' });
-      tiles.forEach(function(tile) { obs.observe(tile); });
-    } else {
-      tiles.forEach(loadTile);
-    }
-  });
+  fitDemoTiles();
+  window.addEventListener('resize', fitDemoTiles);
+  document.fonts && document.fonts.ready.then(fitDemoTiles);
 </script>
-
-<style>
-  @keyframes spin { to { transform: rotate(360deg); } }
-</style>
