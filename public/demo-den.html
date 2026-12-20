@@ -69,7 +69,8 @@ svg.flow{display:block;width:100%;height:auto}
 .speed button{height:30px;padding:0 9px;border:0;background:#fff;font:inherit;font-size:12px;font-weight:600;color:var(--text-2);cursor:pointer}
 .speed button+button{border-left:1px solid var(--border)}
 .speed button.on{background:var(--amber-bg);color:#92400e}
-.brand{font-size:11px;color:#94a3b8;text-align:right;padding:0 18px 10px}
+.brand{font-size:11px;color:#94a3b8;padding:0 16px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.days button{height:26px;font-size:11.5px}
 .brand b{color:#475569}
 
 .flowwrap{grid-area:flow}.ctrlwrap{grid-area:ctrl}
@@ -108,7 +109,7 @@ svg.flow{display:block;width:100%;height:auto}
       <div class="speed" id="speed"></div>
     </div>
   </div>
-  <div class="brand" id="brand"><b>sun bee</b> · simulace typického dne</div>
+  <div class="brand" id="brand"><div class="speed days" id="days"></div><span><b>sun bee</b> · <span id="brandNote"></span></span></div>
   </div>
 </div>
 
@@ -125,8 +126,62 @@ svg.flow{display:block;width:100%;height:auto}
      out   venku [°C]             spa   voda ve vířivce [°C]
    ===================================================================== */
 const DAYS = {
+
+  cerven: {
+    label: 'Červnový den', short: 'Červen',
+    note: 'polovina června · jasno',
+    battKwh: 13.4, socMin: 10, battMaxW: 5000, carKwh: 77, carSoc0: 45,
+    carFollow: [580, 1000], carSocOn: 80, carTarget: 80,   // auto bere přebytek, dokud nemá 80 %
+    tuvTarget: 65,
+    tariffNT: [[120,540],[600,720],[780,1320],[1380,1440],[0,60]],
+    keys: [
+      // t     pv    base   tc   car vir  mode    heat  dhw  out  spa
+      [   0,     0,  320,    0,   0,   0, 'leto', 20, 57.5, 16, 37.3],
+      [ 180,     0,  280,    0,   0,   0, 'leto', 20, 57.2, 13, 37.1],
+      [ 290,     0,  300,    0,   0,   0, 'leto', 20, 57.0, 12, 37.0],
+      [ 330,   250,  350,    0,   0,   0, 'leto', 20, 56.9, 12, 37.0],
+      [ 390,  1000, 1200,    0,   0,   0, 'leto', 20, 55.0, 13, 36.9],
+      [ 420,  1500, 1600,    0,   0,   0, 'leto', 20, 52.0, 14, 36.9],
+      [ 450,  2200,  700,    0,   0,   0, 'leto', 20, 51.0, 15, 36.8],
+      [ 505,  3400,  450,    0,   0,   0, 'leto', 20, 50.6, 17, 36.6],
+      [ 510,  3500,  450, 2500,   0,   0, 'tuv',  20, 50.6, 17, 36.6],
+      [ 525,  3800,  450, 2500,   0,   0, 'tuv',  20, 53.5, 17, 36.5],
+      [ 575,  4650,  450, 2600,   0,   0, 'tuv',  20, 64.8, 18, 36.4],
+      [ 580,  4700,  450,    0,   0,   0, 'leto', 20, 65.0, 18, 36.4],
+      [ 630,  5500,  450,    0,   0,   0, 'leto', 20, 64.9, 21, 36.2],
+      [ 690,  6100,  450,    0,   0,   0, 'leto', 20, 65.0, 23, 36.1],
+      [ 720,  6300, 1800,    0,   0,   0, 'leto', 20, 64.8, 24, 36.0],
+      [ 770,  6400, 1700,    0,   0,   0, 'leto', 20, 64.6, 25, 35.9],
+      [ 780,  6350,  450,    0,   0,   0, 'leto', 20, 64.5, 25, 35.9],
+      [ 810,  6200,  450,    0,   0,   0, 'leto', 20, 64.4, 25, 35.8],
+      [ 870,  5700,  450,    0,   0,   0, 'leto', 20, 64.2, 26, 35.6],
+      [ 895,  5500,  450,    0,   0,   0, 'leto', 20, 64.1, 26, 35.5],
+      [ 900,  5450,  450,    0,   0,3000, 'leto', 20, 64.1, 27, 35.5],
+      [1030,  3700,  450,    0,   0,3000, 'leto', 20, 63.6, 27, 38.0],
+      [1035,  3600,  450,    0,   0,   0, 'leto', 20, 63.6, 27, 38.0],
+      [1050,  3300,  450,    0,   0,   0, 'leto', 20, 63.5, 27, 38.0],
+      [1110,  1600,  900,    0,   0,   0, 'leto', 20, 63.3, 25, 37.9],
+      [1140,  1250, 1700,    0,   0,   0, 'leto', 20, 63.0, 24, 37.9],
+      [1200,   500, 1500,    0,   0,   0, 'leto', 20, 62.5, 22, 37.8],
+      [1230,   200,  800,    0,   0,   0, 'leto', 20, 61.0, 21, 37.6],
+      [1260,    80,  700,    0,   0,   0, 'leto', 20, 58.5, 20, 37.5],
+      [1270,     0,  650,    0,   0,   0, 'leto', 20, 58.2, 20, 37.5],
+      [1320,     0,  450,    0,   0,   0, 'leto', 20, 57.8, 18, 37.4],
+      [1440,     0,  320,    0,   0,   0, 'leto', 20, 57.5, 16, 37.3],
+    ],
+    scenes: [
+      [ 300, 'Krátká noc z baterie', 'Dům jede z baterie nabité včera. Bojler i vířivka jsou teplé ze včerejšího slunce.'],
+      [ 420, 'Ranní sprchy bez TČ', 'Bojler má zásobu z včerejšího ohřevu na 65 °C, TČ v létě ráno vůbec nestartuje.'],
+      [ 470, 'Baterie se plní', 'Slunce už pokryje dům a celý přebytek jde do baterie.'],
+      [ 525, 'Bojler na 65 °C ze slunce', 'Baterie přes 60 % a FVE přes 3 kW → TČ nahřeje bojler na 65 °C. Teplá voda do zítřka.'],
+      [ 660, 'Auto ze slunce', 'Baterie nad 80 % → wallbox bere celý přebytek, výkon plynule podle slunce. Cíl 80 %.'],
+      [ 930, 'Vířivka ze slunce', 'Auto je nabité, baterie plná → přebytek ohřívá vířivku na 38 °C. Co se nevejde ani sem, teče do sítě.'],
+      [1080, 'Plná baterie, zbytek do sítě', 'Bojler, auto, vířivka i baterie jsou hotové. Teprve teď jde zbytek elektřiny do sítě.'],
+      [1230, 'Večer z baterie', 'Slunce zapadá, vaření a večer jdou z baterie. Vířivka je připravená na koupel.'],
+    ],
+  },
   brezen: {
-    label: 'Březnový den',
+    label: 'Březnový den', short: 'Březen',
     note: 'polovina března · polojasno',
     battKwh: 13.4, socMin: 10, battMaxW: 5000, carKwh: 77, carSoc0: 54,
     carFollow: [600, 1050], carSocOn: 80,   // wallbox bere přebytek, když je baterie ≥ 80 % (ev_resume_soc)
@@ -189,10 +244,8 @@ const DAYS = {
 };
 
 /* ===================== simulace (minuta po minutě) ===================== */
-const DAY = DAYS[new URLSearchParams(location.search).get('den')] || DAYS.brezen;
+let DAY, K, SIM;
 const F = ['t','pv','base','tc','car','vir','mode','heat','dhw','out','spa'];
-const K = DAY.keys.map(r => Object.fromEntries(F.map((f,i)=>[f,r[i]])));
-K.forEach(k => k.pv *= (DAY.pvScale || 1));
 function at(min){
   let i = 0; while (i < K.length-2 && K[i+1].t <= min) i++;
   const a = K[i], b = K[i+1], f = Math.max(0, Math.min(1, (min-a.t)/((b.t-a.t)||1)));
@@ -208,7 +261,7 @@ function simulate(soc0){
   for (let m = 0; m <= 1440; m++){
     const o = at(Math.min(m,1440));
     // wallbox go-e: při plné baterii bere přesně přebytek (1f 6 A = 1,4 kW … 3f 16 A = 11 kW)
-    if (DAY.carFollow && m >= DAY.carFollow[0] && m <= DAY.carFollow[1] && soc >= DAY.carSocOn){
+    if (DAY.carFollow && m >= DAY.carFollow[0] && m <= DAY.carFollow[1] && soc >= DAY.carSocOn && car < (DAY.carTarget || 100)){
       const sur = o.pv - (o.base + o.tc + o.vir);
       o.car = sur >= 1400 ? Math.min(sur, 11000) : 0;
     }
@@ -226,9 +279,15 @@ function simulate(soc0){
   return S;
 }
 // počáteční SoC tak, aby den uzavřel cyklus (půlnoc → půlnoc stejně)
-let soc0 = 60, SIM;
-for (let k = 0; k < 12; k++){ SIM = simulate(soc0); soc0 += (SIM[1440].soc - soc0)*0.9; }
-SIM = simulate(soc0);
+function prepareDay(key){
+  DAY = DAYS[key] || DAYS.brezen;
+  K = DAY.keys.map(r => Object.fromEntries(F.map((f,i)=>[f,r[i]])));
+  K.forEach(k => k.pv *= (DAY.pvScale || 1));
+  // počáteční SoC tak, aby den uzavřel cyklus (půlnoc → půlnoc stejně)
+  let soc0 = 60;
+  for (let k = 0; k < 12; k++){ SIM = simulate(soc0); soc0 += (SIM[1440].soc - soc0)*0.9; }
+  SIM = simulate(soc0);
+}
 
 /* ============================ diagram ============================ */
 const ICONS = {
@@ -295,7 +354,7 @@ function setLine(id, on, rev, power, theme){
   l.p.setAttribute('class','flow-line theme-'+theme+(on?' is-flowing':''));
   const c = COLORS[theme]; l.pts.forEach(pt => { pt.style.fill = c; pt.style.color = c; });
 }
-const TC_SUB = {off:'čeká', obeh:'zimní oběh', topi:'topí', pauza:'pauza', tuv:'TUV '+DAY.tuvTarget+'°C'};
+const TC_SUB = {off:'čeká', obeh:'zimní oběh', topi:'topí', pauza:'pauza', tuv:'ohřev TUV', leto:'léto · čeká'};
 
 function render(min){
   const s = SIM[Math.max(0, Math.min(1440, Math.round(min)))];
@@ -306,7 +365,7 @@ function render(min){
   setNode('house', true, fmtW(s.load), 'spotřeba');
   const imp = s.grid < -TH, exp = s.grid > TH, gTheme = imp ? 'grid-in' : 'grid-out';
   setNode('grid', imp||exp, imp||exp ? fmtW(s.grid) : '—', imp ? 'import' : exp ? 'export' : 'nic', gTheme);
-  setNode('car', s.car > 0, Math.round(s.carSoc)+' %', s.car > 0 ? 'nabíjí '+fmtW(s.car) : 'připojeno');
+  setNode('car', s.car > 0, Math.round(s.carSoc)+' %', s.car > 0 ? 'nabíjí '+fmtW(s.car) : (DAY.carTarget && s.carSoc >= DAY.carTarget-0.05) ? 'nabito' : 'připojeno');
   setNode('vir', s.vir > 0, fmtT(s.spa), s.vir > 0 ? 'topí' : 'netopí');
   const tcOn = s.tc > 0;
   setNode('tc', tcOn, s.mode==='tuv' ? fmtT(s.dhw) : tcOn ? fmtT(s.heat) : 'TUV '+Math.round(s.dhw)+' °C', TC_SUB[s.mode]);
@@ -367,7 +426,7 @@ function animParticles(now, dt){
 /* ============================ ovládání ============================ */
 const SPEEDS = [[0.5,'½×'],[1,'1×'],[2,'2×'],[4,'4×']];
 const BASE = 12;            // 1× = 12 simulovaných minut za sekundu (den ≈ 2 min)
-let speed = 1, playing = true, t = DAY.scenes[0][0], curScene = -1;
+let speed = 1, playing = true, t = 0, curScene = -1;
 const spEl = document.getElementById('speed');
 SPEEDS.forEach(([v,lbl]) => {
   const b = document.createElement('button'); b.textContent = lbl; b.className = v===speed?'on':'';
@@ -375,12 +434,13 @@ SPEEDS.forEach(([v,lbl]) => {
   spEl.appendChild(b);
 });
 const marksEl = document.getElementById('marks');
-const marks = DAY.scenes.map(([m],i) => {
+let marks = [];
+function buildMarks(){ marksEl.innerHTML = ''; marks = DAY.scenes.map(([m],i) => {
   const b = document.createElement('button'); b.className = 'mark'; b.textContent = i+1;
   b.style.left = (m/1440*100)+'%'; b.title = DAY.scenes[i][1];
   b.onclick = () => { t = m; render(t); };
   marksEl.appendChild(b); return b;
-});
+}); }
 function setPlaying(p){
   playing = p;
   document.getElementById('icPlay').innerHTML = p ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>' : '<path d="M7 4v16l13-8z"/>';
@@ -405,7 +465,7 @@ document.addEventListener('keydown', e => {
 });
 
 // náhled dne v ose: FVE (plocha), spotřeba (čára), baterie (tečkovaně)
-(function spark(){
+function buildSpark(){
   const sp = document.getElementById('spark'); sp.setAttribute('viewBox','0 0 1440 100');
   const maxW = Math.max(...SIM.map(s => Math.max(s.pv, s.load)))*1.08;
   const y = w => 96 - w/maxW*88;
@@ -417,9 +477,21 @@ document.addEventListener('keydown', e => {
   sp.innerHTML = `<path d="${pv}" fill="#f59e0b" fill-opacity=".22" stroke="#f59e0b" stroke-width="2" vector-effect="non-scaling-stroke"/>`+
     `<path d="${ld}" fill="none" stroke="#64748b" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`+
     `<path d="${sc}" fill="none" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="3 3" stroke-opacity=".7" vector-effect="non-scaling-stroke"/>`;
-})();
+}
 
-document.getElementById('brand').innerHTML = '<b>sun bee</b> · '+DAY.label.toLowerCase()+' ('+DAY.note+') · simulace';
+function loadDay(key){
+  prepareDay(key); curKey = key in DAYS ? key : 'brezen';
+  buildMarks(); buildSpark(); curScene = -1; t = DAY.scenes[0][0];
+  document.getElementById('brandNote').textContent = DAY.note+' · simulace';
+  [...document.querySelectorAll('#days button')].forEach(b => b.classList.toggle('on', b.dataset.k === curKey));
+  render(t);
+}
+let curKey = 'brezen';
+const daysEl = document.getElementById('days');
+Object.entries(DAYS).reverse().forEach(([k,d]) => {
+  const b = document.createElement('button'); b.textContent = d.short || d.label; b.dataset.k = k;
+  b.onclick = () => loadDay(k); daysEl.appendChild(b);
+});
 
 // mobil: na úzkém displeji ořízni boky diagramu
 function fit(){ svg.setAttribute('viewBox', svg.clientWidth < 420 ? '30 0 540 505' : '30 0 540 505'); }
@@ -445,7 +517,7 @@ function loop(now){
   if ('ResizeObserver' in window) new ResizeObserver(post).observe(el);
   post();
 })();
-render(t); setPlaying(new URLSearchParams(location.search).get('autoplay') !== '0');
+loadDay(new URLSearchParams(location.search).get('den') || 'brezen'); setPlaying(new URLSearchParams(location.search).get('autoplay') !== '0');
 requestAnimationFrame(loop);
 </script>
 </body>
