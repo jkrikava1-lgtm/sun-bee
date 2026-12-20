@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sun bee — den domu</title>
+<style>
+:root{--text:#0f172a;--text-2:#64748b;--border:#e2e8f0;--amber:#f59e0b;--amber-bg:#fffbeb}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:transparent;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;color:var(--text)}
+.player{display:grid;grid-template-areas:"head" "flow" "ctrl";max-width:560px;margin:0 auto;background:linear-gradient(180deg,#fff 0%,#f8fafc 100%);border:1px solid var(--border);border-radius:20px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 30px rgba(15,23,42,.07);overflow:hidden;user-select:none;-webkit-user-select:none}
+.head{grid-area:head;display:flex;align-items:center;gap:12px;padding:14px 18px 6px}
+.clock{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;min-width:84px}
+.title{flex:1;min-width:0}
+.title b{display:block;font-size:15px;line-height:1.25}
+.title span{display:block;font-size:12.5px;color:var(--text-2);line-height:1.35;margin-top:2px}
+.badges{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#f1f5f9;color:#475569;white-space:nowrap;font-variant-numeric:tabular-nums}
+.badge.vt{background:#fef2f2;color:#b91c1c}
+.badge.nt{background:#ecfdf5;color:#047857}
+svg.flow{display:block;width:100%;height:auto}
+.status{text-align:center;font-size:12px;color:var(--text-2);padding:0 16px 8px;min-height:18px;font-variant-numeric:tabular-nums}
+/* diagram — stejné třídy jako dashboard hp-control */
+.flow-node-bg{fill:#fff;stroke:var(--border);stroke-width:1.5;filter:drop-shadow(0 2px 6px rgba(15,23,42,.08));transition:stroke .25s,fill .25s}
+.flow-node-bg.is-active{stroke-width:2.5;filter:drop-shadow(0 4px 12px rgba(15,23,42,.14))}
+.flow-node-bg.theme-fve.is-active{fill:#fffbeb;stroke:#f59e0b}
+.flow-node-bg.theme-house.is-active{fill:#f8fafc;stroke:#475569}
+.flow-node-bg.theme-bat.is-active{fill:#f5f3ff;stroke:#7c3aed}
+.flow-node-bg.theme-grid-in.is-active{fill:#eff6ff;stroke:#2563eb}
+.flow-node-bg.theme-grid-out.is-active{fill:#f8fafc;stroke:#94a3b8}
+.flow-node-bg.theme-car.is-active{fill:#ecfdf5;stroke:#10b981}
+.flow-node-bg.theme-tc.is-active{fill:#fef2f2;stroke:#d2232a}
+.flow-node-bg.theme-vir.is-active{fill:#ecfeff;stroke:#06b6d4}
+.ico{transition:color .25s}
+.ico.theme-fve{color:#f59e0b}.ico.theme-house{color:#475569}.ico.theme-bat{color:#7c3aed}
+.ico.theme-grid-in{color:#2563eb}.ico.theme-grid-out{color:#94a3b8}.ico.theme-car{color:#10b981}
+.ico.theme-tc{color:#d2232a}.ico.theme-vir{color:#06b6d4}
+.flow-label{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;fill:var(--text-2);text-anchor:middle}
+.flow-value{font-size:13px;font-weight:700;fill:var(--text);text-anchor:middle;font-variant-numeric:tabular-nums}
+.flow-value-sub{font-size:10px;font-weight:500;fill:var(--text-2);text-anchor:middle;letter-spacing:.06em;text-transform:uppercase}
+.flow-line{fill:none;stroke-width:2;stroke-linecap:round;opacity:.4;stroke:#cbd5e1;transition:stroke .3s,opacity .3s}
+.flow-line.is-flowing{opacity:.7}
+.flow-line.is-flowing.theme-fve{stroke:#f59e0b}
+.flow-line.is-flowing.theme-bat{stroke:#7c3aed}
+.flow-line.is-flowing.theme-grid-in{stroke:#2563eb}
+.flow-line.is-flowing.theme-grid-out{stroke:#94a3b8}
+.flow-line.is-flowing.theme-car{stroke:#10b981}
+.flow-line.is-flowing.theme-tc{stroke:#d2232a}
+.flow-line.is-flowing.theme-vir{stroke:#06b6d4}
+.pt{filter:drop-shadow(0 0 4px currentColor)}
+/* ovládání */
+.ctrl{padding:4px 16px 14px}
+.track{position:relative;height:46px;border-radius:10px;background:#f8fafc;border:1px solid var(--border);cursor:pointer;touch-action:none;overflow:hidden}
+.track svg{position:absolute;inset:0;width:100%;height:100%}
+.played{position:absolute;left:0;top:0;bottom:0;background:rgba(15,23,42,.04);pointer-events:none}
+.head-line{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--text);pointer-events:none}
+.head-line:after{content:"";position:absolute;top:-1px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--text)}
+.marks{position:relative;height:22px;margin-top:4px}
+.mark{position:absolute;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;border:1px solid var(--border);background:#fff;font-size:10.5px;font-weight:700;color:#475569;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;font-family:inherit}
+.mark.on{background:var(--amber-bg);border-color:var(--amber);color:#92400e}
+.hours{display:flex;justify-content:space-between;font-size:10px;color:#94a3b8;margin-top:2px;font-variant-numeric:tabular-nums}
+.btns{display:flex;align-items:center;gap:6px;margin-top:8px}
+.btn{height:32px;min-width:32px;padding:0 10px;border-radius:9px;border:1px solid var(--border);background:#fff;color:var(--text);font:inherit;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{border-color:#cbd5e1}
+.btn.play{background:var(--text);color:#fff;border-color:var(--text);min-width:40px}
+.btn svg{width:16px;height:16px}
+.spacer{flex:1}
+.speed{display:flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.speed button{height:30px;padding:0 9px;border:0;background:#fff;font:inherit;font-size:12px;font-weight:600;color:var(--text-2);cursor:pointer}
+.speed button+button{border-left:1px solid var(--border)}
+.speed button.on{background:var(--amber-bg);color:#92400e}
+.brand{font-size:11px;color:#94a3b8;text-align:right;padding:0 18px 10px}
+.brand b{color:#475569}
+
+.flowwrap{grid-area:flow}.ctrlwrap{grid-area:ctrl}
+@media (min-width:760px){
+  .player{max-width:960px;grid-template-columns:minmax(0,46%) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;grid-template-areas:"flow ." "flow head" "flow ctrl" "flow .";align-items:start}
+  .flowwrap{padding:10px 0 4px 8px;align-self:center;grid-row:1 / 5}
+  .head{padding:22px 22px 8px 10px}
+  .ctrlwrap{padding:0 6px 0 0}
+  .title b{font-size:17px}.title span{font-size:14px}
+}
+@media (max-width:520px){.flow-label{font-size:12px}.flow-value{font-size:17px}.flow-value-sub{font-size:11px}}
+@media (max-width:420px){.clock{font-size:22px;min-width:64px}.title b{font-size:14px}.title span{font-size:12px}.btn{padding:0 8px}}
+</style>
+</head>
+<body>
+<div class="player" id="player">
+  <div class="head">
+    <div class="clock" id="clock">05:30</div>
+    <div class="title"><b id="sTitle"></b><span id="sSub"></span></div>
+    <div class="badges"><span class="badge" id="bTariff">NT</span><span class="badge" id="bOut">0 °C</span></div>
+  </div>
+  <div class="flowwrap">
+  <svg class="flow" id="flow" viewBox="30 0 540 500" xmlns="http://www.w3.org/2000/svg" aria-label="Tok energie v domě"></svg>
+  <div class="status" id="status"></div>
+  </div>
+  <div class="ctrlwrap">
+  <div class="ctrl">
+    <div class="track" id="track"><svg id="spark" preserveAspectRatio="none"></svg><div class="played" id="played"></div><div class="head-line" id="headLine"></div></div>
+    <div class="marks" id="marks"></div>
+    <div class="hours"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+    <div class="btns">
+      <button class="btn" id="bPrev" title="Předchozí scéna" aria-label="Předchozí scéna"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button class="btn play" id="bPlay" title="Přehrát / pozastavit" aria-label="Přehrát"><svg viewBox="0 0 24 24" fill="currentColor" id="icPlay"><path d="M7 4v16l13-8z"/></svg></button>
+      <button class="btn" id="bNext" title="Další scéna" aria-label="Další scéna"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      <div class="spacer"></div>
+      <div class="speed" id="speed"></div>
+    </div>
+  </div>
+  <div class="brand" id="brand"><b>sun bee</b> · simulace typického dne</div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   DNY — každý den = klíčové body (čas v minutách) se složkami spotřeby.
+   Mezi body se lineárně interpoluje. Baterie, síť, SoC auta a dnešní
+   výroba se DOPOČÍTÁVAJÍ (žádné ručně psané součty → vždy sedí).
+   Pole klíčového bodu:
+     pv    výkon FVE [W]          base  spotřeba domu bez TČ/auta/vířivky [W]
+     tc    příkon TČ [W]          car   nabíjení auta [W]    vir  vířivka [W]
+     mode  stav TČ: 'off'|'obeh'|'topi'|'pauza'|'tuv'  (drží se do dalšího bodu)
+     heat  topná voda [°C]        dhw   bojler [°C]
+     out   venku [°C]             spa   voda ve vířivce [°C]
+   ===================================================================== */
+const DAYS = {
+  brezen: {
+    label: 'Březnový den',
+    note: 'polovina března · polojasno',
+    battKwh: 13.4, socMin: 10, battMaxW: 5000, carKwh: 77, carSoc0: 54,
+    carFollow: [600, 1050], carSocOn: 80,   // wallbox bere přebytek, když je baterie ≥ 80 % (ev_resume_soc)
+    pvScale: 0.94,            // jemné doladění výroby (polojasno, ~28 kWh/den)
+    tuvTarget: 65,
+    tariffNT: [[120,540],[600,720],[780,1320],[1380,1440],[0,60]],
+    keys: [
+      // t     pv    base   tc   car vir  mode    heat  dhw  out  spa
+      [   0,     0,  300,    0,   0, 0, 'obeh',  20,  59.5, 0,  30.5],
+      [ 120,     0,  260,    0,   0, 0, 'obeh',  20,  59.2,-1,  30.3],
+      [ 240,     0,  260,    0,   0, 0, 'obeh',  20,  58.8,-2,  30.1],
+      [ 330,     0,  300,    0,   0, 0, 'obeh',  20,  58.0,-2,  30.0],
+      [ 390,   100,  700,    0,   0, 0, 'obeh',  20,  57.0,-2,  29.9],
+      [ 435,   450, 2900,    0,   0, 0, 'off',   20,  53.0,-1,  29.9],
+      [ 480,   900,  900,    0,   0, 0, 'off',   20,  51.0, 0,  29.8],
+      [ 540,  1700,  700,    0,   0, 0, 'off',   20,  50.0, 2,  29.8],
+      [ 565,  2250,  550,    0,   0, 0, 'off',   20,  49.5, 3,  29.7],
+      [ 570,  2400,  500, 1350,   0, 0, 'topi',  26.0,49.0, 4,  29.7],
+      [ 600,  2900,  550, 1400,   0, 0, 'topi',  27.5,48.8, 5,  29.7],
+      [ 635,  2800,  550, 1400,   0, 0, 'topi',  27.8,48.5, 5,  29.6],
+      [ 645,   700,  500, 1400,   0, 0, 'topi',  27.6,48.4, 6,  29.6],
+      [ 655,   650,  500,    0,   0, 0, 'pauza', 25.0,48.3, 6,  29.6],
+      [ 668,  1900,  500,    0,   0, 0, 'pauza', 25.0,48.2, 6,  29.6],
+      [ 672,  2700,  500,  900,   0, 0, 'topi',  25.5,48.2, 6,  29.6],
+      [ 675,  3400,  500, 1500,   0, 0, 'topi',  26.5,48.1, 7,  29.6],
+      [ 720,  5000,  500, 2700,   0, 0, 'topi',  30.5,47.6, 8,  29.5],
+      [ 750,  5600,  500, 2800,   0, 0, 'topi',  31.4,47.3, 8,  29.5],
+      [ 780,  5500,  450, 2750,   0, 0, 'topi',  31.8,47.1, 8,  29.5],
+      [ 820,  5100,  450, 2700,   0, 0, 'topi',  32.0,47.0, 9,  29.5],
+      [ 830,  5000,  450, 2400,   0, 0, 'tuv',   30.0,47.0, 9,  29.5],
+      [ 840,  4900,  500, 2400,   0, 0, 'tuv',   29.0,48.5, 9,  29.5],
+      [ 905,  4100,  500, 2500,   0, 0, 'tuv',   28.0,64.6, 9,  29.5],
+      [ 910,  4000,  500, 1100,   0, 0, 'topi',  30.0,65.0, 9,  29.5],
+      [ 915,  3800,  500, 1100,   0, 0, 'topi',  30.0,65.0, 9,  29.5],
+      [ 930,  3100,  500, 1100,   0, 0, 'topi',  30.0,64.9, 9,  29.5],
+      [ 950,  2500,  500,  900,   0, 0, 'topi',  29.5,64.8, 9,  29.4],
+      [ 955,  2400,  500,  900,   0, 0, 'topi',  29.5,64.8, 8,  29.4],
+      [1005,   900,  500,  800,   0, 0, 'topi',  29.0,64.5, 7,  29.4],
+      [1012,   700,  480,    0,   0, 0, 'obeh',  20,  64.4, 7,  29.4],
+      [1020,   600,  480,    0,   0, 0, 'obeh',  20,  64.3, 6,  29.4],
+      [1080,     0,  600,    0,   0, 0, 'obeh',  20,  63.5, 4,  29.3],
+      [1140,     0,  800,    0,   0, 0, 'obeh',  20,  62.5, 3,  29.3],
+      [1200,     0, 1600,    0,   0, 0, 'obeh',  20,  60.5, 2,  29.2],
+      [1260,     0,  550,    0,   0, 0, 'obeh',  20,  60.0, 1,  29.2],
+      [1320,     0,  380,    0,   0, 0, 'obeh',  20,  59.8, 1,  29.1],
+      [1440,     0,  300,    0,   0, 0, 'obeh',  20,  59.5, 0,  30.5],
+    ],
+    scenes: [
+      [ 330, 'Noc: teplo z podlahy', 'TČ stojí, oběhové čerpadlo rozvádí teplo uložené včera do betonu. Baterie kryje jen základ domu.'],
+      [ 435, 'Ranní špička — TČ schválně čeká', 'Snídaně a sprchy jdou z baterie. TČ nezapínáme: slunce udělá teplo za dvě hodiny levněji.'],
+      [ 570, 'Slunce nastupuje, TČ startuje', 'FVE přes 2 kW → TČ topí do podlahy. Nízká teplota vody = nejvyšší účinnost.'],
+      [ 645, 'Přejde mrak', 'Výroba spadne, systém nepanikaří: TČ dojede, krátce počká a po mraku pokračuje.'],
+      [ 750, 'Poledne: podlaha jako druhá baterie', 'Plné slunce — podlaha se nabíjí teplem, baterie elektřinou. Ze sítě nic, i když je drahý tarif.'],
+      [ 840, 'Bojler na 65 °C', 'Podlaha je nabitá → přebytek jde do bojleru. Teplá voda na celý zítřek.'],
+      [ 912, 'Zbytky do auta', 'Bojler je hotový a baterie nad 80 %. Wallbox nabíjí auto přesně tím, co zbývá — do sítě nic.'],
+      [1020, 'Den končí — vše nabité', 'Baterie, podlaha i bojler jsou plné. TČ se vypíná, dům jede ze zásob.'],
+      [1200, 'Večer z baterie', 'Vaření a televize z baterie, teplo z podlahy. Síť nula — a ráno jsme zpátky ve scéně 1.'],
+    ],
+  },
+};
+
+/* ===================== simulace (minuta po minutě) ===================== */
+const DAY = DAYS[new URLSearchParams(location.search).get('den')] || DAYS.brezen;
+const F = ['t','pv','base','tc','car','vir','mode','heat','dhw','out','spa'];
+const K = DAY.keys.map(r => Object.fromEntries(F.map((f,i)=>[f,r[i]])));
+K.forEach(k => k.pv *= (DAY.pvScale || 1));
+function at(min){
+  let i = 0; while (i < K.length-2 && K[i+1].t <= min) i++;
+  const a = K[i], b = K[i+1], f = Math.max(0, Math.min(1, (min-a.t)/((b.t-a.t)||1)));
+  const o = {mode:a.mode};
+  for (const k of ['pv','base','tc','car','vir','heat','dhw','out','spa']) o[k] = a[k] + (b[k]-a[k])*f;
+  // výkony skokové u startu/stopu spotřebiče → když jeden z bodů je 0, neinterpoluj „rozjezd“
+  for (const k of ['tc','car','vir']) if (a[k]===0 || b[k]===0) o[k] = (f < 1 ? a[k] : b[k]);
+  return o;
+}
+function simulate(soc0){
+  const S = []; let soc = soc0, car = DAY.carSoc0, pvKwh = 0;
+  const cap = DAY.battKwh*1000;
+  for (let m = 0; m <= 1440; m++){
+    const o = at(Math.min(m,1440));
+    // wallbox go-e: při plné baterii bere přesně přebytek (1f 6 A = 1,4 kW … 3f 16 A = 11 kW)
+    if (DAY.carFollow && m >= DAY.carFollow[0] && m <= DAY.carFollow[1] && soc >= DAY.carSocOn){
+      const sur = o.pv - (o.base + o.tc + o.vir);
+      o.car = sur >= 1400 ? Math.min(sur, 11000) : 0;
+    }
+    o.load = o.base + o.tc + o.car + o.vir;
+    const net = o.pv - o.load;            // + přebytek, − deficit
+    let bat = 0;                          // + nabíjí, − vybíjí
+    if (net > 0) bat = soc < 100 ? Math.min(net, DAY.battMaxW) : 0;
+    else bat = soc > DAY.socMin ? Math.max(net, -DAY.battMaxW) : 0;
+    o.bat = bat; o.grid = net - bat;      // + export, − import
+    o.soc = soc; o.carSoc = car; o.pvKwh = pvKwh;
+    S.push(o);
+    soc = Math.max(DAY.socMin, Math.min(100, soc + bat/60/cap*100));
+    car += o.car/60/(DAY.carKwh*1000)*100; pvKwh += o.pv/60000;
+  }
+  return S;
+}
+// počáteční SoC tak, aby den uzavřel cyklus (půlnoc → půlnoc stejně)
+let soc0 = 60, SIM;
+for (let k = 0; k < 12; k++){ SIM = simulate(soc0); soc0 += (SIM[1440].soc - soc0)*0.9; }
+SIM = simulate(soc0);
+
+/* ============================ diagram ============================ */
+const ICONS = {
+  fve:'<rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M3 11h18"/><path d="M9 4v13"/><path d="M15 4v13"/><path d="M12 17v4"/><path d="M9 21h6"/>',
+  house:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 17v-5h6v5"/>',
+  bat:'<rect x="3" y="8" width="16" height="10" rx="1.5"/><path d="M21 12v2"/><path d="M7 11v4"/><path d="M11 11v4"/><path d="M15 11v4"/>',
+  grid:'<path d="M12 3 L5 21"/><path d="M12 3 L19 21"/><path d="M7.5 13h9"/><path d="M6 17h12"/><path d="M9 9h6"/>',
+  car:'<path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>',
+  tc:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  vir:'<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/>',
+};
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('flow');
+const LINES = {
+  fve:  'M 300 135 L 300 175',
+  bat:  'M 365 240 C 440 240 365 175 435 175',
+  grid: 'M 300 315 L 300 365',
+  car:  'M 235 240 C 160 240 235 175 165 175',
+  vir:  'M 235 260 C 160 260 235 325 165 325',
+  tc:   'M 365 260 C 440 260 365 325 435 325',
+};
+const L = {};
+for (const [id,d] of Object.entries(LINES)){
+  const p = document.createElementNS(NS,'path'); p.setAttribute('d',d); p.setAttribute('class','flow-line');
+  svg.appendChild(p);
+  const pts = [0,1,2].map(()=>{ const c=document.createElementNS(NS,'circle'); c.setAttribute('r','4'); c.setAttribute('class','pt'); c.style.opacity=0; svg.appendChild(c); return c; });
+  L[id] = {p, pts, len:p.getTotalLength(), phase:0, on:false, rev:false, power:0, color:''};
+}
+const N = {};
+function mkNode(id, cx, cy, theme, label){
+  const g = document.createElementNS(NS,'g');
+  const bg = theme==='house'
+    ? `<path d="M ${cx-49} ${cy-65} L ${cx} ${cy-75} L ${cx+49} ${cy-65} A 16 16 0 0 1 ${cx+65} ${cy-49} L ${cx+65} ${cy+49} A 16 16 0 0 1 ${cx+49} ${cy+65} L ${cx-49} ${cy+65} A 16 16 0 0 1 ${cx-65} ${cy+49} L ${cx-65} ${cy-49} A 16 16 0 0 1 ${cx-49} ${cy-65} Z" class="flow-node-bg theme-${theme}"/>`
+    : `<rect x="${cx-65}" y="${cy-65}" width="130" height="130" rx="16" class="flow-node-bg theme-${theme}"/>`;
+  g.innerHTML = bg +
+    `<svg x="${cx-14}" y="${cy-52}" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico theme-${theme}">${ICONS[id]||ICONS[theme]}</svg>` +
+    `<text class="flow-label" x="${cx}" y="${cy-7}">${label}</text>` +
+    `<text class="flow-value" x="${cx}" y="${cy+20}"></text>` +
+    `<text class="flow-value-sub" x="${cx}" y="${cy+45}"></text>`;
+  svg.appendChild(g);
+  N[id] = {bg:g.firstElementChild, ico:g.querySelector('svg'), val:g.querySelectorAll('text')[1], sub:g.querySelectorAll('text')[2], theme};
+}
+mkNode('fve',300,70,'fve','FVE');
+mkNode('bat',500,175,'bat','BATERIE');
+mkNode('house',300,250,'house','DŮM');
+mkNode('grid',300,430,'grid-out','SÍŤ');
+mkNode('car',100,175,'car','AUTO');
+mkNode('vir',100,325,'vir','VÍŘIVKA');
+mkNode('tc',500,325,'tc','TČ');
+
+const fmtW = w => { w = Math.abs(w); return w >= 1000 ? (w/1000).toFixed(1).replace('.',',')+' kW' : Math.round(w/10)*10+' W'; };
+const fmtT = v => v.toFixed(1).replace('.',',')+' °C';
+const COLORS = {fve:'#f59e0b',bat:'#7c3aed','grid-in':'#2563eb','grid-out':'#94a3b8',car:'#10b981',tc:'#d2232a',vir:'#06b6d4'};
+function setNode(id, active, val, sub, theme){
+  const n = N[id];
+  if (theme && theme !== n.theme){
+    n.bg.classList.replace('theme-'+n.theme,'theme-'+theme); n.ico.classList.replace('theme-'+n.theme,'theme-'+theme); n.theme = theme;
+  }
+  n.bg.classList.toggle('is-active', active);
+  n.val.textContent = val; n.sub.textContent = sub;
+}
+function setLine(id, on, rev, power, theme){
+  const l = L[id]; l.on = on; l.rev = rev; l.power = power;
+  l.p.setAttribute('class','flow-line theme-'+theme+(on?' is-flowing':''));
+  const c = COLORS[theme]; l.pts.forEach(pt => { pt.style.fill = c; pt.style.color = c; });
+}
+const TC_SUB = {off:'čeká', obeh:'zimní oběh', topi:'topí', pauza:'pauza', tuv:'TUV '+DAY.tuvTarget+'°C'};
+
+function render(min){
+  const s = SIM[Math.max(0, Math.min(1440, Math.round(min)))];
+  const TH = 40;
+  setNode('fve', s.pv > TH, s.pv > TH ? fmtW(s.pv) : '0 W', 'dnes '+s.pvKwh.toFixed(1).replace('.',',')+' kWh');
+  const charging = s.bat > TH, discharging = s.bat < -TH;
+  setNode('bat', charging||discharging, Math.round(s.soc)+' %', charging ? 'nabíjí '+fmtW(s.bat) : discharging ? 'vybíjí '+fmtW(s.bat) : '—');
+  setNode('house', true, fmtW(s.load), 'spotřeba');
+  const imp = s.grid < -TH, exp = s.grid > TH, gTheme = imp ? 'grid-in' : 'grid-out';
+  setNode('grid', imp||exp, imp||exp ? fmtW(s.grid) : '—', imp ? 'import' : exp ? 'export' : 'nic', gTheme);
+  setNode('car', s.car > 0, Math.round(s.carSoc)+' %', s.car > 0 ? 'nabíjí '+fmtW(s.car) : 'připojeno');
+  setNode('vir', s.vir > 0, fmtT(s.spa), s.vir > 0 ? 'topí' : 'netopí');
+  const tcOn = s.tc > 0;
+  setNode('tc', tcOn, s.mode==='tuv' ? fmtT(s.dhw) : tcOn ? fmtT(s.heat) : 'TUV '+Math.round(s.dhw)+' °C', TC_SUB[s.mode]);
+
+  setLine('fve', s.pv > TH, false, s.pv, 'fve');
+  setLine('bat', charging||discharging, discharging, Math.abs(s.bat), 'bat');
+  setLine('grid', imp||exp, imp, Math.abs(s.grid), gTheme);
+  setLine('car', s.car > 0, false, s.car, 'car');
+  setLine('vir', s.vir > 0, false, s.vir, 'vir');
+  setLine('tc', tcOn, false, s.tc, 'tc');
+
+  const bits = [];
+  if (s.pv > TH) bits.push(fmtW(s.pv)+' z FVE');
+  if (charging) bits.push('baterie +'+fmtW(s.bat)); else if (discharging) bits.push('baterie −'+fmtW(s.bat));
+  if (exp) bits.push('export '+fmtW(s.grid)); else if (imp) bits.push('import '+fmtW(s.grid)); else bits.push('síť 0');
+  if (tcOn) bits.push('TČ '+fmtW(s.tc));
+  if (s.car > 0) bits.push('auto '+fmtW(s.car));
+  if (s.vir > 0) bits.push('vířivka '+fmtW(s.vir));
+  document.getElementById('status').textContent = bits.join(' · ');
+
+  const hh = Math.floor(min/60)%24, mm = Math.floor(min%60);
+  document.getElementById('clock').textContent = String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
+  const nt = DAY.tariffNT.some(([a,b]) => min >= a && min < b);
+  const bt = document.getElementById('bTariff'); bt.textContent = nt ? 'NT' : 'VT'; bt.className = 'badge '+(nt?'nt':'vt');
+  document.getElementById('bOut').textContent = 'venku '+Math.round(s.out)+' °C';
+
+  // scéna = poslední, jejíž čas už nastal (před první = poslední z předchozího dne)
+  let si = DAY.scenes.length-1;
+  for (let i = 0; i < DAY.scenes.length; i++) if (DAY.scenes[i][0] <= min) si = i;
+  if (si !== curScene){
+    curScene = si;
+    document.getElementById('sTitle').textContent = (si+1)+' · '+DAY.scenes[si][1];
+    document.getElementById('sSub').textContent = DAY.scenes[si][2];
+    marks.forEach((m,i) => m.classList.toggle('on', i===si));
+  }
+  const pct = min/1440*100;
+  document.getElementById('headLine').style.left = pct+'%';
+  document.getElementById('played').style.width = pct+'%';
+}
+
+/* částice — běží v reálném čase, rychlost podle výkonu (jako dashboard) */
+let lastFrame = performance.now();
+function animParticles(now, dt){
+  for (const l of Object.values(L)){
+    if (!l.on){ l.pts.forEach(pt => pt.style.opacity = 0); continue; }
+    const dur = Math.max(0.5, Math.min(8, 5000/Math.max(50, l.power)));
+    l.phase = (l.phase + dt/1000/dur) % 1;
+    l.pts.forEach((pt,i) => {
+      let f = (l.phase + i/3) % 1;
+      const op = f < .15 ? f/.15 : f > .85 ? (1-f)/.15 : 1;
+      const pos = l.rev ? 1-f : f;
+      const P = l.p.getPointAtLength(pos*l.len);
+      pt.setAttribute('cx', P.x); pt.setAttribute('cy', P.y); pt.style.opacity = op;
+    });
+  }
+}
+
+/* ============================ ovládání ============================ */
+const SPEEDS = [[0.5,'½×'],[1,'1×'],[2,'2×'],[4,'4×']];
+const BASE = 12;            // 1× = 12 simulovaných minut za sekundu (den ≈ 2 min)
+let speed = 1, playing = true, t = DAY.scenes[0][0], curScene = -1;
+const spEl = document.getElementById('speed');
+SPEEDS.forEach(([v,lbl]) => {
+  const b = document.createElement('button'); b.textContent = lbl; b.className = v===speed?'on':'';
+  b.onclick = () => { speed = v; [...spEl.children].forEach(c => c.classList.toggle('on', c===b)); };
+  spEl.appendChild(b);
+});
+const marksEl = document.getElementById('marks');
+const marks = DAY.scenes.map(([m],i) => {
+  const b = document.createElement('button'); b.className = 'mark'; b.textContent = i+1;
+  b.style.left = (m/1440*100)+'%'; b.title = DAY.scenes[i][1];
+  b.onclick = () => { t = m; render(t); };
+  marksEl.appendChild(b); return b;
+});
+function setPlaying(p){
+  playing = p;
+  document.getElementById('icPlay').innerHTML = p ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>' : '<path d="M7 4v16l13-8z"/>';
+  document.getElementById('bPlay').setAttribute('aria-label', p ? 'Pozastavit' : 'Přehrát');
+}
+document.getElementById('bPlay').onclick = () => setPlaying(!playing);
+document.getElementById('bNext').onclick = () => { const n = DAY.scenes.find(s => s[0] > t+0.5); t = n ? n[0] : DAY.scenes[0][0]; render(t); };
+document.getElementById('bPrev').onclick = () => {
+  const prev = DAY.scenes.filter(s => s[0] < t-15); t = prev.length ? prev[prev.length-1][0] : DAY.scenes[DAY.scenes.length-1][0]; render(t);
+};
+// táhlo časové osy
+const track = document.getElementById('track');
+let dragging = false, wasPlaying = false;
+function seek(e){ const r = track.getBoundingClientRect(); t = Math.max(0, Math.min(1439, (e.clientX-r.left)/r.width*1440)); render(t); }
+track.addEventListener('pointerdown', e => { dragging = true; wasPlaying = playing; setPlaying(false); track.setPointerCapture(e.pointerId); seek(e); });
+track.addEventListener('pointermove', e => { if (dragging) seek(e); });
+track.addEventListener('pointerup', () => { dragging = false; if (wasPlaying) setPlaying(true); });
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space'){ e.preventDefault(); setPlaying(!playing); }
+  if (e.code === 'ArrowRight') document.getElementById('bNext').click();
+  if (e.code === 'ArrowLeft') document.getElementById('bPrev').click();
+});
+
+// náhled dne v ose: FVE (plocha), spotřeba (čára), baterie (tečkovaně)
+(function spark(){
+  const sp = document.getElementById('spark'); sp.setAttribute('viewBox','0 0 1440 100');
+  const maxW = Math.max(...SIM.map(s => Math.max(s.pv, s.load)))*1.08;
+  const y = w => 96 - w/maxW*88;
+  let pv = 'M0,96', ld = '', sc = '';
+  for (let m = 0; m <= 1440; m += 5){
+    const s = SIM[m]; pv += ` L${m},${y(s.pv)}`; ld += (ld?' L':'M')+`${m},${y(s.load)}`; sc += (sc?' L':'M')+`${m},${96 - s.soc*0.88}`;
+  }
+  pv += ' L1440,96 Z';
+  sp.innerHTML = `<path d="${pv}" fill="#f59e0b" fill-opacity=".22" stroke="#f59e0b" stroke-width="2" vector-effect="non-scaling-stroke"/>`+
+    `<path d="${ld}" fill="none" stroke="#64748b" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`+
+    `<path d="${sc}" fill="none" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="3 3" stroke-opacity=".7" vector-effect="non-scaling-stroke"/>`;
+})();
+
+document.getElementById('brand').innerHTML = '<b>sun bee</b> · '+DAY.label.toLowerCase()+' ('+DAY.note+') · simulace';
+
+// mobil: na úzkém displeji ořízni boky diagramu
+function fit(){ svg.setAttribute('viewBox', svg.clientWidth < 420 ? '30 0 540 505' : '30 0 540 505'); }
+fit();
+
+// pauza, když widget není vidět (šetří CPU v iframe na webu)
+let visible = true;
+if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(document.getElementById('player'));
+
+function loop(now){
+  const dt = Math.min(100, now - lastFrame); lastFrame = now;
+  if (visible){
+    if (playing && !dragging){ t += dt/1000*BASE*speed; if (t >= 1440) t -= 1440; render(t); }
+    animParticles(now, dt);
+  }
+  requestAnimationFrame(loop);
+}
+// v iframe: pošli rodiči výšku, ať iframe nemá posuvník ani prázdné místo
+(function(){
+  if (window.parent === window) return;
+  const el = document.getElementById('player');
+  const post = () => window.parent.postMessage({sunbeeDemoH: Math.ceil(el.getBoundingClientRect().height) + 2}, '*');
+  if ('ResizeObserver' in window) new ResizeObserver(post).observe(el);
+  post();
+})();
+render(t); setPlaying(new URLSearchParams(location.search).get('autoplay') !== '0');
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
