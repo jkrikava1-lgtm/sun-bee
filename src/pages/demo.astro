@@ -28,14 +28,20 @@ const installations = [
     <section class="max-w-6xl mx-auto px-6 mb-12">
       <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Živé demo dashboardu</h1>
       <p class="text-gray-500 max-w-xl">
-        Jeden den domu se sun bee — přepni mezi březnem, kdy je každá kWh vzácná, a červnem, kdy přebytky ohřejí bojler, nabijí auto i vířivku.
+        Dva dny jednoho domu se sun bee — březen, kdy je každá kWh vzácná, a červen, kdy přebytky ohřejí bojler, nabijí auto i vířivku.
         Posouvej časovou osu, zastav, zrychli nebo skoč na kteroukoli scénu.
       </p>
     </section>
 
     <!-- ── Simulace celého dne (public/demo-den.html) ─────────── -->
     <section class="max-w-6xl mx-auto px-6 mb-20">
-        <iframe src="/demo-den.html" title="Simulace dne domu se sun bee" loading="lazy"
+        <h3 class="text-base font-semibold text-gray-900 mb-1">Březen — každá kWh se počítá</h3>
+        <p class="text-gray-500 text-sm mb-3">Slunce jen pár hodin, topí se. Teplo se ukládá do podlahy a bojleru, nic ze sítě.</p>
+        <iframe src="/demo-den.html?den=brezen&prepinac=0" title="Simulace březnového dne domu se sun bee" loading="lazy"
+                class="sunbee-den block w-full border-0" style="height:540px"></iframe>
+        <h3 class="text-base font-semibold text-gray-900 mt-10 mb-1">Červen — přebytek pro bojler, auto i vířivku</h3>
+        <p class="text-gray-500 text-sm mb-3">Slunce je víc, než dům spotřebuje. Přebytek ohřeje bojler na 65 °C, nabije auto a vířivku, do sítě jde až zbytek.</p>
+        <iframe src="/demo-den.html?den=cerven&prepinac=0" title="Simulace červnového dne domu se sun bee" loading="lazy"
                 class="sunbee-den block w-full border-0" style="height:540px"></iframe>
         <script is:inline>
           window.addEventListener('message', function (e) {
