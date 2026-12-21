@@ -13,7 +13,8 @@ const allCss = Object.values(snaps).map((x) => x.css).join('\n');
 const installations = [
   { id: 'levousy', name: 'Levousy',            desc: 'Tepelné čerpadlo + denní plánování', url: 'https://hp-marek.fly.dev/', embedW: 600 },
   { id: 'vrbice',  name: 'Vrbice',             desc: 'FVE + tepelné čerpadlo + baterie', url: 'https://hp-cerny.fly.dev/', embedW: 500 },
-  { id: 'cista',   name: 'Čistá v Krkonoších', desc: 'FVE + tepelné čerpadlo + baterie', url: 'https://hp-cista.fly.dev/', embedW: 760 },
+  { id: 'cista',   name: 'Čistá v Krkonoších — nepřítomen', desc: 'FVE + tepelné čerpadlo + baterie · dům v útlumu, cirkulace stojí', url: 'https://hp-cista.fly.dev/', demo: 'demo?s=1', embedW: 760 },
+  { id: 'cista-doma', name: 'Čistá v Krkonoších — celý dům', desc: 'FVE + tepelné čerpadlo + baterie · všichni doma, cirkulace jede', url: 'https://hp-cista.fly.dev/', demo: 'demo?s=4', embedW: 760 },
 ];
 ---
 
@@ -61,12 +62,12 @@ const installations = [
           <p class="text-gray-500 text-sm">Reálné instalace sun bee — každá běží nepřetržitě. Diagramy ukazují ukázková data.</p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {installations.map(({ id, name, desc, url, embedW }) => (
+          {installations.map(({ id, name, desc, url, embedW, demo = 'demo' }) => (
             <div class="demo-tile group">
               <div class="demo-tile-frame relative rounded-2xl overflow-hidden mb-3 bg-white border border-gray-200 shadow-sm">
                 <div class={`sbd sbd-${id}`} data-w={embedW} set:html={snaps[id].html}></div>
                 <a
-                  href={`${url}demo`}
+                  href={`${url}${demo}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   class="absolute inset-0 z-20 flex items-center justify-center hover:bg-black/5 transition-colors"

@@ -28,6 +28,7 @@ const SNAPSHOTS = [
   { id: 'levousy', url: 'https://hp-marek.fly.dev/demo_embed?s=1' },
   { id: 'vrbice', url: 'https://hp-cerny.fly.dev/demo_embed?s=1' },
   { id: 'cista', url: 'https://hp-cista.fly.dev/demo_embed?s=1' },
+  { id: 'cista-doma', url: 'https://hp-cista.fly.dev/demo_embed?s=4' },
 ];
 
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'sbd-chrome-'));
