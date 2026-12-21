@@ -104,14 +104,14 @@ const current = Astro.url.pathname;
 
     if (isScrolled) {
       inner.style.maxWidth = mobile ? '360px' : '800px';
-      inner.style.padding = mobile ? '12px 16px' : '14px 24px';
+      inner.style.padding = mobile ? '8px 16px' : '10px 24px';
       inner.style.borderRadius = '100px';
       inner.style.background = 'rgba(255,255,255,0.05)';
       inner.style.backdropFilter = 'blur(8px)';
       (inner.style as any).webkitBackdropFilter = 'blur(8px)';
       inner.style.border = '1px solid rgba(0,0,0,0.10)';
       inner.style.boxShadow = 'none';
-      if (logoImg) logoImg.style.height = mobile ? '32px' : '36px';
+      if (logoImg) logoImg.style.height = mobile ? '40px' : '46px';
       navbar.style.paddingTop = mobile ? '8px' : '8px';
     } else {
       inner.style.maxWidth = '1024px';
