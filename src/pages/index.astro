@@ -21,7 +21,7 @@ const jsonLd = [
       'Ohřev teplé vody ze slunce',
       'Nabíjení elektromobilu z přebytků FVE',
       'Dashboard v mobilu i počítači',
-      'PWA aplikace a widget na iPhone',
+      'PWA aplikace a widget na plochu telefonu (iPhone i Android)',
     ],
   },
   {
@@ -181,21 +181,21 @@ const jsonLd = [
       </div>
     </section>
 
-    <!-- Widget na iPhone -->
+    <!-- Widget na plochu telefonu -->
     <section id="widget" class="bg-gray-50 py-16">
       <div class="max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
         <div>
           <div class="inline-flex items-center gap-2 bg-amber-100 text-amber-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">Novinka</div>
-          <h2 class="text-3xl font-bold text-gray-900 mb-4">Widget na plochu iPhonu</h2>
+          <h2 class="text-3xl font-bold text-gray-900 mb-4">Widget na plochu telefonu</h2>
           <p class="text-gray-600 mb-6 leading-relaxed">
-            Stav domu na první pohled, bez otevírání aplikace. Widget ukáže výrobu FVE, spotřebu domu,
+            Stav domu na první pohled, bez otevírání aplikace — na iPhonu i na Androidu. Widget ukáže výrobu FVE, spotřebu domu,
             baterii, síť, nabíjení auta, tepelné čerpadlo i vířivku — přesně ta zařízení, která u vás máte.
           </p>
           <ul class="space-y-2 text-sm text-gray-700">
             {[
               'Na míru vaší instalaci — dlaždice podle toho, co doma řídíme',
               'Živá data, obnova jedním klepnutím',
-              'Ladí s tapetou — průhledný vzhled iOS',
+              'Funguje na všech telefonech — iPhone i Android',
             ].map((t) => (
               <li class="flex gap-2">
                 <svg class="shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
@@ -205,8 +205,8 @@ const jsonLd = [
           </ul>
         </div>
         <div class="flex justify-center">
-          <img src="/widget-iphone.webp" width="920" height="1110" loading="lazy"
-               alt="Widget sun bee na ploše iPhonu: FVE, dům, baterie, síť, auto, tepelné čerpadlo a vířivka"
+          <img src="/widget-telefon.webp" width="920" height="1080" loading="lazy"
+               alt="Widget sun bee na ploše telefonu: FVE, dům, baterie, síť, auto, tepelné čerpadlo a vířivka"
                class="w-full max-w-xs rounded-[2.5rem] shadow-xl border border-gray-200" />
         </div>
       </div>
