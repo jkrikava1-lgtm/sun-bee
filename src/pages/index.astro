@@ -227,8 +227,9 @@ const jsonLd = [
           ['Auta', 'Škoda'],
           ['Řízení domu', 'TECH Sinum'],
           ['Vířivky', 'USSPA'],
-        ].map(([oblast, zarizeni]) => (
-          <div class="bg-white rounded-2xl p-5 border border-gray-100">
+          ['Domácí spotřebiče', 'Pračka, sušička, myčka a další s daty na internetu'],
+        ].map(([oblast, zarizeni], i, all) => (
+          <div class={`bg-white rounded-2xl p-5 border border-gray-100${i === all.length - 1 ? ' sm:col-span-2 md:col-span-3 text-center' : ''}`}>
             <div class="text-xs font-semibold text-amber-600 uppercase tracking-wider mb-2">{oblast}</div>
             <div class="text-sm text-gray-700">{zarizeni}</div>
           </div>
@@ -239,6 +240,38 @@ const jsonLd = [
           Zobrazit všechna zařízení a typy instalací →
         </a>
       </div>
+      </div>
+    </section>
+
+    <!-- Na míru -->
+    <section id="na-miru" class="bg-gray-50 py-20">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="text-center mb-12">
+          <div class="inline-flex items-center gap-2 bg-amber-100 text-amber-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">Naše přednost</div>
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Na míru vašemu domu, ne z krabice</h2>
+          <p class="text-gray-600 max-w-2xl mx-auto leading-relaxed">
+            sun bee není unifikované řešení. Každý dům má jiné spotřebiče a každá rodina žije jinak —
+            jiný denní rytmus, jiné časové režimy, jiné priority. Program proto stavíme na míru právě vám.
+          </p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-5">
+          {[
+            ['Připojíme téměř cokoli',
+             'Do systému umíme připojit prakticky jakýkoli spotřebič, který má data na internetu — pračku, sušičku, myčku, vířivku, rekuperaci i další spotřebiče.'],
+            ['Řízení podle vaší rodiny',
+             'Časové režimy, scény i priority nastavíme podle toho, jak váš dům opravdu funguje: kdy vstáváte, kdy jste pryč, kdy přijíždíte na chalupu.'],
+            ['Opravíme nepoužitelné aplikace',
+             'Máte aplikaci, která nefunguje nebo se v ní nedá vyznat? Ať je k čemukoli, postavíme ji znovu — tak, aby vám vyhovovala.'],
+          ].map(([nadpis, popis]) => (
+            <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+              <div class="flex gap-3 mb-2">
+                <svg class="shrink-0 mt-1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <h3 class="text-base font-semibold text-gray-900">{nadpis}</h3>
+              </div>
+              <p class="text-sm text-gray-600 leading-relaxed">{popis}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
 
