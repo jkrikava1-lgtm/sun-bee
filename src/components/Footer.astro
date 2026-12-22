@@ -3,9 +3,9 @@ import { GA4_ID } from '../config';
 ---
 
 <footer class="border-t border-gray-100 py-8">
-  <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-gray-400">
-    <div class="flex items-center gap-4">
-      <a href="/" class="flex items-center gap-2 hover:text-gray-600 transition-colors">
+  <div class="max-w-5xl mx-auto px-6 flex flex-col gap-5 text-sm text-gray-400">
+    <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+      <a href="/" class="flex shrink-0 items-center gap-2 hover:text-gray-600 transition-colors">
         <svg width="20" height="20" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <rect x="1" y="1" width="58" height="58" rx="11" fill="#ffffff" stroke="#0f172a" stroke-width="3.5"/>
           <g transform="translate(0, 2)">
@@ -32,7 +32,7 @@ import { GA4_ID } from '../config';
         </svg>
         <span>sun bee</span>
       </a>
-      <nav class="flex flex-wrap gap-4 text-xs" aria-label="Patička navigace">
+      <nav class="flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs" aria-label="Patička navigace">
         <a href="/demo" class="hover:text-gray-600 transition-colors">Demo</a>
         <a href="/jak-funguje" class="hover:text-gray-600 transition-colors">Jak funguje</a>
         <a href="/funkce" class="hover:text-gray-600 transition-colors">Funkce</a>
@@ -43,11 +43,13 @@ import { GA4_ID } from '../config';
         {GA4_ID && <button type="button" id="cookie-settings" class="cursor-pointer hover:text-gray-600 transition-colors">Nastavení cookies</button>}
       </nav>
     </div>
-    <address class="not-italic text-xs flex flex-wrap justify-center gap-x-3 gap-y-1">
-      <span>Jakub Křikava</span>
-      <a href="mailto:j.krikava@sunbee.cz" class="hover:text-gray-600 transition-colors">j.krikava@sunbee.cz</a>
-      <a href="tel:+420777724573" class="hover:text-gray-600 transition-colors">777 724 573</a>
-    </address>
-    <span>Web vytvořil <a href="https://hezkewebovky.cz" class="underline hover:text-gray-600 transition-colors">hezkewebovky.cz</a></span>
+    <div class="flex flex-col sm:flex-row justify-between items-center gap-3 text-xs">
+      <address class="not-italic text-xs flex flex-wrap justify-center gap-x-3 gap-y-1">
+        <span>Provozuje Úsporné vytápění s.r.o., IČO 28783115</span>
+        <a href="mailto:j.krikava@sunbee.cz" class="hover:text-gray-600 transition-colors">j.krikava@sunbee.cz</a>
+        <a href="tel:+420777724573" class="hover:text-gray-600 transition-colors">777 724 573</a>
+      </address>
+      <span>Web vytvořil <a href="https://hezkewebovky.cz" class="underline hover:text-gray-600 transition-colors">hezkewebovky.cz</a></span>
+    </div>
   </div>
 </footer>

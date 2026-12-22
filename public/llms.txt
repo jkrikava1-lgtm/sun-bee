@@ -8,6 +8,7 @@
 - Hardware: v domě není potřeba žádný další server, služba běží v cloudu.
 - Bezpečnost: nová instalace začíná ve zkušebním režimu, řízení jde vypnout jedním klepnutím a při výpadku dům jede dál podle původního regulátoru.
 - Úspory: konkrétní částky ani procenta sun bee neslibuje, závisí na instalaci.
+- Provozovatel: Úsporné vytápění s.r.o., Dělnická 395, 506 01 Jičín, IČO 28783115
 - Kontakt: Jakub Křikava, j.krikava@sunbee.cz, +420 777 724 573
 
 ## Stránky
