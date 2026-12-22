@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Stránka nenalezena – sun bee" description="Tahle stránka na webu sun bee neexistuje." noindex>
+  <Header />
+
+  <main class="max-w-3xl mx-auto px-6 pt-32 pb-24 text-center">
+    <h1 class="text-4xl font-extrabold text-gray-900 mb-4 leading-tight">Stránka nenalezena</h1>
+    <p class="text-lg text-gray-600 mb-10">Tahle adresa neexistuje. Zkuste úvodní stránku nebo časté otázky.</p>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+      <a href="/" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm">Úvodní stránka</a>
+      <a href="/faq" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold px-6 py-3 rounded-xl transition-colors text-sm">Časté otázky</a>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

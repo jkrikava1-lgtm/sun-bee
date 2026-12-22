@@ -3,20 +3,12 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Jak funguje sun bee – řízení domácí energetiky',
-  description: 'sun bee čte data z cloudů výrobců, vyhodnocuje výrobu, spotřebu, baterii a teploty a rozhoduje, co se s přebytky stane. Vše několikrát za minutu, automaticky.',
-  url: 'https://sun-bee.vercel.app/jak-funguje',
-  publisher: { '@type': 'Organization', name: 'sun bee' },
-};
 ---
 
 <Layout
-  title="Jak funguje sun bee – řízení domácí energetiky"
-  description="sun bee čte data z cloudů výrobců, vyhodnocuje výrobu, spotřebu, baterii a teploty a rozhoduje, co se s přebytky stane. Vše několikrát za minutu, automaticky."
-  jsonLd={jsonLd}
+  title="Jak funguje řízení přebytků z fotovoltaiky – sun bee"
+  description="sun bee několikrát za minutu čte výrobu, spotřebu, baterii a teploty a sám rozhodne, jestli přebytek z fotovoltaiky půjde do topení, bojleru nebo auta."
+  breadcrumb="Jak funguje"
 >
   <Header />
 
@@ -33,7 +25,7 @@ const jsonLd = {
     <!-- Architektura -->
     <section class="mb-14">
       <h2 class="text-2xl font-bold text-gray-900 mb-6">Kde sun bee sedí v celém systému</h2>
-      <div class="bg-gray-50 rounded-2xl p-8 font-mono text-sm text-gray-700 leading-loose">
+      <div role="img" aria-label="Schéma: fotovoltaika, baterie a elektroměr posílají data přes cloudy výrobců nebo přímé připojení do sun bee, ten řídí tepelné čerpadlo, nabíječku auta a vířivku a vše ukazuje v dashboardu v mobilu." class="bg-gray-50 rounded-2xl p-8 font-mono text-sm text-gray-700 leading-loose">
         <div>Fotovoltaika ──┐</div>
         <div>Baterie ────────┤──► cloudy výrobců ──► <strong class="text-amber-600">sun bee</strong> ──► Tepelné čerpadlo</div>
         <div>Elektroměr ────┘    nebo přímé                        ├──► Nabíječka auta</div>
@@ -65,7 +57,7 @@ const jsonLd = {
           },
           {
             krok: '4. Pošle pokyn',
-            popis: 'Pokyn odešle do regulátoru tepelného čerpadla, nabíječky nebo jiného zařízení. Každý zápis je hlídán – sun bee má denní strop zápisů, aby neoopotřebovával paměť regulátoru.',
+            popis: 'Pokyn odešle do regulátoru tepelného čerpadla, nabíječky nebo jiného zařízení. Každý zápis je hlídán – sun bee má denní strop zápisů, aby neopotřebovával paměť regulátoru.',
           },
           {
             krok: '5. Pozná ruční zásah',
@@ -117,7 +109,7 @@ const jsonLd = {
       <div class="bg-gray-900 rounded-2xl p-6 text-gray-300 text-sm leading-relaxed">
         <p class="mb-3">
           sun bee čte data z cloudů výrobců. Pokud cloud výrobce (například GoodWe nebo SMA) dočasně
-          nefunguje, sun bee nemá aktuální data a přestane řídít – dům pokračuje sám podle svého
+          nefunguje, sun bee nemá aktuální data a přestane řídit – dům pokračuje sám podle svého
           původního regulátoru.
         </p>
         <p>

@@ -3,31 +3,94 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
-  canonical?: string;
-  jsonLd?: object | object[];
+  /** Krátký název stránky pro drobečkovou navigaci ve schema.org */
+  breadcrumb?: string;
+  /** Doplní / přepíše uzel WebPage ve schema.org (např. '@type': 'FAQPage') */
+  page?: Record<string, unknown>;
+  /** Další samostatné uzly schema.org */
+  jsonLd?: object[];
+  noindex?: boolean;
 }
 
 const {
-  title = 'sun bee – chytré řízení domácí energetiky',
-  description = 'sun bee propojuje fotovoltaiku, tepelné čerpadlo, baterii a nabíječku auta. Přebytky ze slunce ukládá jako teplo nebo nabíjí auto, místo aby se prodávaly do sítě.',
-  canonical = Astro.url.href,
-  jsonLd,
+  title = 'sun bee – chytré řízení fotovoltaiky a tepelného čerpadla',
+  description = 'sun bee propojuje fotovoltaiku, tepelné čerpadlo, baterii a nabíječku auta. Přebytky ze slunce ukládá jako teplo nebo nabíjí auto, místo aby odcházely do sítě.',
+  breadcrumb,
+  page = {},
+  jsonLd = [],
+  noindex = false,
 } = Astro.props;
 
-const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const site = 'https://sunbee.cz';
+const path = Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/+$/, '');
+const canonical = path ? site + path : `${site}/`;
+const ogImage = `${site}/og.png`;
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${site}/#organization`,
+      name: 'sun bee',
+      url: `${site}/`,
+      logo: { '@type': 'ImageObject', url: `${site}/logo.png`, width: 1293, height: 422 },
+      description: 'Služba pro chytré řízení domácí energetiky: fotovoltaika, tepelné čerpadlo, baterie, elektromobil a vířivka.',
+      email: 'j.krikava@sunbee.cz',
+      telephone: '+420777724573',
+      areaServed: { '@type': 'Country', name: 'Česko' },
+      founder: { '@type': 'Person', name: 'Jakub Křikava' },
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer service',
+        email: 'j.krikava@sunbee.cz',
+        telephone: '+420777724573',
+        availableLanguage: 'cs',
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site}/#website`,
+      name: 'sun bee',
+      url: `${site}/`,
+      inLanguage: 'cs',
+      publisher: { '@id': `${site}/#organization` },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: 'cs',
+      isPartOf: { '@id': `${site}/#website` },
+      publisher: { '@id': `${site}/#organization` },
+      ...page,
+    },
+    ...(breadcrumb
+      ? [{
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Domů', item: `${site}/` },
+            { '@type': 'ListItem', position: 2, name: breadcrumb, item: canonical },
+          ],
+        }]
+      : []),
+    ...jsonLd,
+  ],
+};
 ---
 
 <!doctype html>
 <html lang="cs">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -36,11 +99,16 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="cs_CZ" />
     <meta property="og:site_name" content="sun bee" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="sun bee – chytré řízení domácí energetiky" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
 
     <!-- Favicon & PWA -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -57,9 +125,7 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
     <!-- JSON-LD -->
-    {schemas.map((schema) => (
-      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-    ))}
+    {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />}
   </head>
   <body class="bg-white text-gray-900 antialiased">
     <slot />

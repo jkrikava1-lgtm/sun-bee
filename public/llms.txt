@@ -1,0 +1,21 @@
+# sun bee
+
+> sun bee je česká cloudová služba pro chytré řízení domácí energetiky. Propojuje fotovoltaiku, tepelné čerpadlo, baterii, nabíječku elektromobilu a vířivku. Přebytky ze slunce ukládá jako teplo v domě a v bojleru nebo jimi nabíjí auto, místo aby odcházely do sítě.
+
+- Pro koho: majitelé rodinných domů a chalup s tepelným čerpadlem a fotovoltaikou, s baterií nebo bez ní.
+- Pořadí přebytků: spotřeba domu, baterie, topení a teplá voda, elektromobil, teprve potom síť.
+- Ověřená zařízení: tepelná čerpadla MasterTherm a regulátory Siemens RVS; střídače GoodWe, Solax (i DZD), SMA, SolarEdge, Fronius; nabíječky go-e a GoodWe HCA; vozy Škoda; TECH Sinum; vířivky USSPA. Další výrobce prověříme na dotaz.
+- Hardware: v domě není potřeba žádný další server, služba běží v cloudu.
+- Bezpečnost: nová instalace začíná ve zkušebním režimu, řízení jde vypnout jedním klepnutím a při výpadku dům jede dál podle původního regulátoru.
+- Úspory: konkrétní částky ani procenta sun bee neslibuje, závisí na instalaci.
+- Kontakt: Jakub Křikava, j.krikava@sunbee.cz, +420 777 724 573
+
+## Stránky
+
+- [Úvod](https://sunbee.cz/): co sun bee přináší a pro koho je
+- [Jak funguje](https://sunbee.cz/jak-funguje): čtení dat, rozhodování, priority přebytků, chování při výpadku
+- [Funkce](https://sunbee.cz/funkce): topení, teplá voda, elektromobil, vířivka, přehled, bezpečnost
+- [Podporovaná zařízení](https://sunbee.cz/zarizeni): výrobci a příklady instalací
+- [Časté otázky](https://sunbee.cz/faq): odpovědi na nejčastější dotazy
+- [Živé demo](https://sunbee.cz/demo): simulace březnového a červnového dne
+- [Kontakt](https://sunbee.cz/kontakt): formulář, e-mail a telefon

@@ -5,17 +5,15 @@ import Footer from '../components/Footer.astro';
 
 const jsonLd = [
   {
-    '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
+    '@id': 'https://sunbee.cz/#app',
     name: 'sun bee',
     applicationCategory: 'HomeAutomationApplication',
     operatingSystem: 'Web, iOS, Android',
     description: 'Chytré řízení domácí energetiky – propojuje fotovoltaiku, tepelné čerpadlo, baterii a nabíječku elektromobilu. Přebytky ze slunce ukládá jako teplo nebo nabíjí auto.',
-    url: 'https://sun-bee.vercel.app',
-    offers: {
-      '@type': 'Offer',
-      availability: 'https://schema.org/InStock',
-    },
+    url: 'https://sunbee.cz/',
+    inLanguage: 'cs',
+    provider: { '@id': 'https://sunbee.cz/#organization' },
     featureList: [
       'Solární přitápění z přebytků fotovoltaiky',
       'Ohřev teplé vody ze slunce',
@@ -24,20 +22,10 @@ const jsonLd = [
       'PWA aplikace a widget na plochu telefonu (iPhone i Android)',
     ],
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'sun bee',
-    url: 'https://sun-bee.vercel.app',
-  },
 ];
 ---
 
-<Layout
-  title="sun bee – chytré řízení domácí energetiky"
-  description="sun bee propojuje fotovoltaiku, tepelné čerpadlo, baterii a nabíječku auta. Přebytky ze slunce ukládá jako teplo nebo nabíjí auto, místo aby se prodávaly do sítě."
-  jsonLd={jsonLd}
->
+<Layout page={{ about: { '@id': 'https://sunbee.cz/#app' } }} jsonLd={jsonLd}>
   <Header />
 
   <main>
@@ -52,7 +40,7 @@ const jsonLd = [
         <span class="text-amber-500">Bez starostí.</span>
       </h1>
       <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto mb-10 leading-relaxed">
-        sun bee za vás hlídá fotovoltaiku, tepelné čerpadlo, baterii i auto. Elektřinu ze střechy
+        sun bee je chytré řízení domácí energetiky. Hlídá za vás fotovoltaiku, tepelné čerpadlo, baterii i auto. Elektřinu ze střechy
         spotřebujete doma, místo abyste ji levně prodávali do sítě. A nemusíte na nic myslet.
       </p>
       <div class="flex flex-col sm:flex-row gap-3 justify-center">
@@ -130,7 +118,7 @@ const jsonLd = [
         <div class="text-center mb-8">
           <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3">Živé demo dashboardu</h2>
         </div>
-        <p class="text-center text-gray-500 text-sm -mt-4 mb-6">Den domu se sun bee — posouvej, zastav, zrychli.</p>
+        <p class="text-center text-gray-500 text-sm -mt-4 mb-6">Den domu se sun bee — posouvejte, zastavte, zrychlete.</p>
         <h3 class="text-base font-semibold text-gray-900 mb-1">Březen — každá kWh se počítá</h3>
         <p class="text-gray-500 text-sm mb-3">Slunce jen pár hodin, topí se. Teplo se ukládá do podlahy a bojleru, nic ze sítě.</p>
         <iframe src="/demo-den.html?den=brezen&prepinac=0" title="Simulace březnového dne domu se sun bee" loading="lazy"

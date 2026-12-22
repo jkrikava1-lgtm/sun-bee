@@ -13,6 +13,14 @@ const otazky = [
     a: 'Pro majitele rodinných domů, kteří mají tepelné čerpadlo a fotovoltaiku – s baterií nebo bez ní. Typicky jde o domy, kde každé zařízení má vlastní aplikaci a chybí jednotný přehled a řízení.',
   },
   {
+    q: 'Kdo za sun bee stojí?',
+    a: 'Autorem a správcem sun bee je Jakub Křikava. Za službou stojí lidé, kteří se tepelnými čerpadly a vytápěním živí přes dvacet let.',
+  },
+  {
+    q: 'Kam sun bee posílá přebytky z fotovoltaiky?',
+    a: 'Nejdřív se pokryje spotřeba domu, potom se nabije baterie. Když je baterie plná, sun bee mírně přitopí nebo ohřeje vodu v bojleru a zbytek pošle do nabíječky auta. Do sítě odejde až to, co nejde doma uložit.',
+  },
+  {
     q: 'Funguje sun bee s každým tepelným čerpadlem?',
     a: 'S drtivou většinou ano. V provozu u zákazníků už běží tepelná čerpadla MasterTherm a regulátory Siemens, ale na data se umíme dostat u většiny výrobců – zatím se nám nestalo, že bychom připojení nedokázali zprovoznit. Podmínkou je, aby čerpadlo mělo data na internetu nebo v domácí síti. Máte jiného výrobce? Ozvěte se – integraci prověříme a připravíme.',
   },
@@ -58,8 +66,7 @@ const otazky = [
   },
 ];
 
-const jsonLd = {
-  '@context': 'https://schema.org',
+const page = {
   '@type': 'FAQPage',
   mainEntity: otazky.map(({ q, a }) => ({
     '@type': 'Question',
@@ -73,9 +80,10 @@ const jsonLd = {
 ---
 
 <Layout
-  title="Časté otázky – sun bee"
+  title="Časté otázky o řízení fotovoltaiky a tepelného čerpadla – sun bee"
   description="Odpovědi na nejčastější otázky o sun bee: jak funguje, s jakými zařízeními spolupracuje, co se stane při výpadku internetu a jak začít."
-  jsonLd={jsonLd}
+  breadcrumb="Časté otázky"
+  page={page}
 >
   <Header />
 
@@ -84,7 +92,7 @@ const jsonLd = {
       <a href="/" class="text-sm text-gray-400 hover:text-gray-600 transition-colors">← Zpět</a>
       <h1 class="text-4xl font-extrabold text-gray-900 mt-4 mb-4 leading-tight">Časté otázky</h1>
       <p class="text-lg text-gray-600 leading-relaxed">
-        Odpovědi na nejčastější otázky o sun bee.
+        Jak sun bee řídí fotovoltaiku, tepelné čerpadlo, baterii a nabíjení auta, s čím funguje a co se stane při výpadku.
       </p>
     </div>
 
