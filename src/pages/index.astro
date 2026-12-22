@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import KontaktForm from '../components/KontaktForm.astro';
 
 const jsonLd = [
   {
@@ -325,25 +326,28 @@ const jsonLd = [
         <p class="text-sm text-gray-500 leading-relaxed max-w-xl mx-auto mb-6">
           sun bee běží nepřetržitě v cloudu, proto se k ceně platí i měsíční poplatek za provoz. Přesnou výši se dozvíte předem v nabídce.
         </p>
-        <a href="/kontakt" class="inline-block bg-amber-500 hover:bg-amber-600 text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm">
+        <a href="#poptavka" class="inline-block bg-amber-500 hover:bg-amber-600 text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm">
           Zjistit cenu pro můj dům
         </a>
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="bg-amber-500 py-16">
-      <div class="max-w-2xl mx-auto px-6 text-center">
-        <h2 class="text-3xl font-bold text-white mb-4">Máte zájem o sun bee?</h2>
-        <p class="text-amber-100 mb-6">Napište nám – probereme, jestli váš dům splňuje podmínky a jak by integrace vypadala.</p>
-        <div class="flex flex-col sm:flex-row gap-3 justify-center">
-          <a href="mailto:j.krikava@sunbee.cz" class="inline-block bg-white text-amber-600 font-semibold px-8 py-3 rounded-xl hover:bg-amber-50 transition-colors text-sm">
-            Napsat zprávu
-          </a>
-          <a href="/faq" class="inline-block bg-amber-600 text-white font-semibold px-8 py-3 rounded-xl hover:bg-amber-700 transition-colors text-sm">
-            Časté otázky
-          </a>
+    <!-- Poptávka -->
+    <section id="poptavka" class="bg-amber-50 py-16 scroll-mt-16">
+      <div class="max-w-2xl mx-auto px-6">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-gray-900 mb-4">Máte zájem o sun bee?</h2>
+          <p class="text-gray-600 leading-relaxed">
+            Napište nám, co doma máte. Probereme, jestli váš dům splňuje podmínky, jak by integrace vypadala a kolik by stála.
+          </p>
         </div>
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 md:p-8">
+          <KontaktForm />
+        </div>
+        <p class="text-sm text-gray-600 text-center mt-6">
+          Radši zavoláte? <a href="tel:+420777724573" class="font-semibold text-gray-900 underline">777 724 573</a>{' '}
+          nebo <a href="mailto:j.krikava@sunbee.cz" class="font-semibold text-gray-900 underline">j.krikava@sunbee.cz</a>
+        </p>
       </div>
     </section>
   </main>

@@ -1,0 +1,120 @@
+---
+// Poptávkový formulář – úvodní stránka a /kontakt. Na stránce smí být jen jednou (pevná id).
+---
+
+<form id="kontakt-form" class="space-y-5">
+  <div>
+    <label for="jmeno" class="block text-sm font-medium text-gray-700 mb-1.5">Jméno</label>
+    <input
+      type="text"
+      id="jmeno"
+      name="jmeno"
+      required
+      autocomplete="name"
+      class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition"
+      placeholder="Vaše jméno"
+    />
+  </div>
+  <div>
+    <label for="email" class="block text-sm font-medium text-gray-700 mb-1.5">E-mail</label>
+    <input
+      type="email"
+      id="email"
+      name="email"
+      required
+      autocomplete="email"
+      class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition"
+      placeholder="vas@email.cz"
+    />
+  </div>
+  <div class="grid sm:grid-cols-2 gap-5">
+    <div>
+      <label for="telefon" class="block text-sm font-medium text-gray-700 mb-1.5">Telefon</label>
+      <input
+        type="tel"
+        id="telefon"
+        name="telefon"
+        autocomplete="tel"
+        class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition"
+        placeholder="777 123 456"
+      />
+    </div>
+    <div>
+      <label for="mesto" class="block text-sm font-medium text-gray-700 mb-1.5">Město / obec</label>
+      <input
+        type="text"
+        id="mesto"
+        name="mesto"
+        autocomplete="address-level2"
+        class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition"
+        placeholder="Např. Liberec"
+      />
+    </div>
+  </div>
+  <div>
+    <label for="zprava" class="block text-sm font-medium text-gray-700 mb-1.5">Zpráva</label>
+    <textarea
+      id="zprava"
+      name="zprava"
+      required
+      rows="5"
+      class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition resize-none"
+      placeholder="Co doma máte? Např. tepelné čerpadlo MasterTherm, fotovoltaika GoodWe s baterií, elektromobil…"
+    ></textarea>
+  </div>
+
+  <!-- Stav -->
+  <div id="form-error" class="hidden text-sm text-red-600 bg-red-50 px-4 py-3 rounded-xl"></div>
+  <div id="form-success" class="hidden text-sm text-green-700 bg-green-50 px-4 py-3 rounded-xl">
+    Zpráva odeslána. Brzy se ozveme.
+  </div>
+
+  <button
+    type="submit"
+    id="submit-btn"
+    class="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm disabled:opacity-60 disabled:cursor-not-allowed"
+  >
+    Odeslat zprávu
+  </button>
+
+  <p class="text-xs text-gray-500 text-center">
+    Údaje použijeme jen k vyřízení vašeho dotazu. <a href="/soukromi" class="underline hover:text-gray-900">Ochrana soukromí</a>
+  </p>
+</form>
+
+<script>
+  const form = document.getElementById('kontakt-form') as HTMLFormElement;
+  const btn = document.getElementById('submit-btn') as HTMLButtonElement;
+  const errorEl = document.getElementById('form-error') as HTMLDivElement;
+  const successEl = document.getElementById('form-success') as HTMLDivElement;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    btn.disabled = true;
+    btn.textContent = 'Odesílám…';
+    errorEl.classList.add('hidden');
+    successEl.classList.add('hidden');
+
+    try {
+      const res = await fetch('/api/kontakt', {
+        method: 'POST',
+        body: new FormData(form),
+      });
+      const json = await res.json();
+      if (json.ok) {
+        form.reset();
+        (window as any).gtag?.('event', 'generate_lead', { form: location.pathname === '/' ? 'uvod' : 'kontakt' });
+        successEl.classList.remove('hidden');
+      } else {
+        errorEl.textContent = json.error ?? 'Něco se pokazilo.';
+        errorEl.classList.remove('hidden');
+      }
+    } catch {
+      errorEl.textContent = 'Nepodařilo se odeslat zprávu. Zkuste to prosím znovu.';
+      errorEl.classList.remove('hidden');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Odeslat zprávu';
+    }
+  });
+</script>
