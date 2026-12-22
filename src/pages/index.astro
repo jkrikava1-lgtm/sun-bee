@@ -14,6 +14,19 @@ const jsonLd = [
     url: 'https://sunbee.cz/',
     inLanguage: 'cs',
     provider: { '@id': 'https://sunbee.cz/#organization' },
+    offers: {
+      '@type': 'Offer',
+      url: 'https://sunbee.cz/#cena',
+      priceCurrency: 'CZK',
+      price: '11979',
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        minPrice: '11979',
+        priceCurrency: 'CZK',
+        valueAddedTaxIncluded: true,
+      },
+      description: 'Od 9 900 Kč bez DPH, konečná cena podle rozsahu.',
+    },
     featureList: [
       'Solární přitápění z přebytků fotovoltaiky',
       'Ohřev teplé vody ze slunce',
@@ -294,6 +307,22 @@ const jsonLd = [
             </a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Cena -->
+    <section id="cena" class="py-16 scroll-mt-20">
+      <div class="max-w-3xl mx-auto px-6 text-center">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">Kolik sun bee stojí</h2>
+        <p class="text-4xl md:text-5xl font-extrabold text-amber-500 mb-2">od 9 900 Kč</p>
+        <p class="text-sm text-gray-500 mb-6">bez DPH, od 11 979 Kč s DPH</p>
+        <p class="text-gray-600 leading-relaxed max-w-xl mx-auto mb-6">
+          Konečná cena je podle rozsahu: kolik zařízení připojíme, co všechno má sun bee řídit a jestli
+          je potřeba připravit propojení s novým výrobcem. Napište nám, co doma máte, a cenu vám spočítáme.
+        </p>
+        <a href="/kontakt" class="inline-block bg-amber-500 hover:bg-amber-600 text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm">
+          Zjistit cenu pro můj dům
+        </a>
       </div>
     </section>
 
