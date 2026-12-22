@@ -1,10 +1,11 @@
 # sun bee
 
-> sun bee je česká cloudová služba pro chytré řízení domácí energetiky. Propojuje fotovoltaiku, tepelné čerpadlo, baterii, nabíječku elektromobilu a vířivku. Přebytky ze slunce ukládá jako teplo v domě a v bojleru nebo jimi nabíjí auto, místo aby odcházely do sítě.
+> sun bee je česká cloudová služba pro chytré řízení fotovoltaiky (FVE), tepelného čerpadla a celé domácí energetiky. Propojuje fotovoltaiku, tepelné čerpadlo, baterii, nabíječku elektromobilu a vířivku. Přebytky ze slunce ukládá jako teplo v domě a v bojleru nebo jimi nabíjí auto, místo aby odcházely do sítě.
 
 - Pro koho: majitelé rodinných domů a chalup s tepelným čerpadlem a fotovoltaikou, s baterií nebo bez ní.
 - Pořadí přebytků: spotřeba domu, baterie, topení a teplá voda, elektromobil, teprve potom síť.
-- Ověřená zařízení: tepelná čerpadla MasterTherm a regulátory Siemens RVS; střídače GoodWe, Solax (i DZD), SMA, SolarEdge, Fronius; nabíječky go-e a GoodWe HCA; vozy Škoda; TECH Sinum; vířivky USSPA. Další výrobce prověříme na dotaz.
+- Ověřená zařízení: tepelná čerpadla MasterTherm a regulátory Siemens RVS; střídače GoodWe, Solax (i DZD), SMA, SolarEdge, Fronius; wallboxy go-e a GoodWe HCA; vozy Škoda; TECH Sinum; vířivky USSPA. Další výrobce prověříme na dotaz.
+- Ovládání: tepelné čerpadlo, teplou vodu i nabíjení auta jde ovládat přes internet z mobilu.
 - Hardware: v domě není potřeba žádný další server, služba běží v cloudu.
 - Bezpečnost: nová instalace začíná ve zkušebním režimu, řízení jde vypnout jedním klepnutím a při výpadku dům jede dál podle původního regulátoru.
 - Cena: od 9 900 Kč bez DPH (11 979 Kč s DPH), konečná cena podle rozsahu. K tomu provoz od 100 Kč měsíčně bez DPH (121 Kč s DPH).

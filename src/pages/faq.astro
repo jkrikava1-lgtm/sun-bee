@@ -17,15 +17,15 @@ const otazky = [
     a: 'Autorem a správcem sun bee je Jakub Křikava, službu provozuje firma Úsporné vytápění s.r.o. z Jičína. Za službou stojí lidé, kteří se tepelnými čerpadly a vytápěním živí přes dvacet let.',
   },
   {
-    q: 'Kam sun bee posílá přebytky z fotovoltaiky?',
-    a: 'Nejdřív se pokryje spotřeba domu, potom se nabije baterie. Když je baterie plná, sun bee mírně přitopí nebo ohřeje vodu v bojleru a zbytek pošle do nabíječky auta. Do sítě odejde až to, co nejde doma uložit.',
+    q: 'Co s přebytky z fotovoltaiky a jak funguje řízení přetoků?',
+    a: 'Nejdřív se pokryje spotřeba domu, potom se nabije baterie. Když je baterie plná, sun bee mírně přitopí nebo ohřeje vodu v bojleru a zbytek pošle do nabíječky auta. Do sítě odejdou jen přetoky, které nejde doma využít.',
   },
   {
     q: 'Čím se sun bee liší od běžného chytrého domu?',
     a: 'Instalace chytrého domu často řeší jen pohodlí uživatele, ale náklady na provoz už ne. sun bee hlídá obojí: pohodlí i to, aby se energie ze střechy spotřebovala doma. Autor ho začal vyvíjet pro vlastní dům a postupně se přidávali zákazníci, kterým firma dodala topení.',
   },
   {
-    q: 'Kolik sun bee stojí?',
+    q: 'Kolik stojí chytré řízení fotovoltaiky se sun bee?',
     a: 'Cena začíná na 9 900 Kč bez DPH (11 979 Kč s DPH). Konečná cena je podle rozsahu: kolik zařízení připojíme, co všechno má sun bee řídit a jestli je potřeba připravit propojení s novým výrobcem. K tomu se platí provoz od 100 Kč měsíčně bez DPH (121 Kč s DPH), protože sun bee běží nepřetržitě v cloudu. Přesnou cenu se dozvíte předem v nabídce.',
   },
   {
@@ -33,8 +33,16 @@ const otazky = [
     a: 'S drtivou většinou ano. V provozu u zákazníků už běží tepelná čerpadla MasterTherm a regulátory Siemens, ale na data se umíme dostat u většiny výrobců – zatím se nám nestalo, že bychom připojení nedokázali zprovoznit. Podmínkou je, aby čerpadlo mělo data na internetu nebo v domácí síti. Máte jiného výrobce? Ozvěte se – integraci prověříme a připravíme.',
   },
   {
+    q: 'Dá se tepelné čerpadlo ovládat přes internet?',
+    a: 'Ano. V sun bee nastavíte teplotu v domě, teplou vodu i scény Příjezd a Odjezd z mobilu odkudkoli. Navíc čerpadlo samo reaguje na fotovoltaiku: když jsou přebytky, mírně přitopí nebo ohřeje vodu.',
+  },
+  {
+    q: 'Dá se elektromobil nabíjet přímo z fotovoltaiky?',
+    a: 'Ano. sun bee průběžně upravuje výkon wallboxu podle přebytku z fotovoltaiky. Když spěcháte, jedním tlačítkem nabijete naplno bez ohledu na slunce. Ověřené jsou wallboxy go-e a GoodWe HCA.',
+  },
+  {
     q: 'Jaké střídače a baterie sun bee podporuje?',
-    a: 'GoodWe, Solax (i pod značkou DZD), SMA (Sunny Island, Home Manager), SolarEdge a Fronius. Přehled konkrétních modelů najdete na stránce Podporovaná zařízení.',
+    a: 'sun bee umí chytré řízení FVE se střídači GoodWe, Solax (i pod značkou DZD), SMA (Sunny Island, Home Manager), SolarEdge a Fronius. Přehled konkrétních modelů najdete na stránce Podporovaná zařízení.',
   },
   {
     q: 'Co se stane, když přestane fungovat internet nebo cloud výrobce?',

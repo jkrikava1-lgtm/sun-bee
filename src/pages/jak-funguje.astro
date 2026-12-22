@@ -6,8 +6,8 @@ import Footer from '../components/Footer.astro';
 ---
 
 <Layout
-  title="Jak funguje řízení přebytků z fotovoltaiky – sun bee"
-  description="sun bee několikrát za minutu čte výrobu, spotřebu, baterii a teploty a sám rozhodne, jestli přebytek z fotovoltaiky půjde do topení, bojleru nebo auta."
+  title="Řízení přetoků FVE do topení, bojleru a auta – sun bee"
+  description="Co s přebytky z fotovoltaiky? sun bee několikrát za minutu čte výrobu, spotřebu a baterii a pošle přetoky do topení, bojleru nebo auta místo do sítě."
   breadcrumb="Jak funguje"
 >
   <Header />
@@ -79,16 +79,16 @@ import Footer from '../components/Footer.astro';
 
     <!-- Logika přebytků -->
     <section class="mb-14">
-      <h2 class="text-2xl font-bold text-gray-900 mb-6">Logika nakládání s přebytky</h2>
+      <h2 class="text-2xl font-bold text-gray-900 mb-6">Co s přebytky z fotovoltaiky</h2>
       <p class="text-gray-600 mb-6">
         Dům funguje jako velká akumulační nádrž. Teplo uložené do podlahy, stěn nebo vody vydrží hodiny.
-        sun bee proto upřednostňuje uložení přebytků jako teplo před prodejem do sítě.
+        sun bee proto přetoky z FVE radši uloží jako teplo, než aby je prodal do sítě. Řízení přetoků má pevné pořadí:
       </p>
       <div class="space-y-3">
         {[
           { priorita: 'Priorita 1', label: 'Pokrytí spotřeby domu', popis: 'Světla, spotřebiče, cirkulační čerpadla.' },
           { priorita: 'Priorita 2', label: 'Nabití baterie', popis: 'Pokud je baterie k dispozici, nabije se přednostně.' },
-          { priorita: 'Priorita 3', label: 'Přitápění nebo ohřev vody', popis: 'Když je baterie plná a ze střechy by tekla elektřina do sítě, sun bee mírně zvedne žádanou teplotu nebo spustí ohřev bojleru.' },
+          { priorita: 'Priorita 3', label: 'Přitápění nebo ohřev vody', popis: 'Když je baterie plná a ze střechy by tekla elektřina do sítě, sun bee mírně zvedne žádanou teplotu nebo pošle přetoky do bojleru.' },
           { priorita: 'Priorita 4', label: 'Nabíjení elektromobilu', popis: 'Zbývající přebytek jde do nabíječky auta.' },
           { priorita: 'Základ', label: 'Prodej do sítě', popis: 'Teprve co nelze nikam uložit, odejde do sítě.' },
         ].map(({ priorita, label, popis }, i) => (

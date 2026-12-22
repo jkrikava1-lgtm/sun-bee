@@ -18,7 +18,7 @@ const sekce = [
         popis: 'Podlahovka v přízemí a radiátory v patře mohou mít každý vlastní čidlo, minimum i reakci na přebytek. sun bee je řídí nezávisle.',
       },
       {
-        nazev: 'Ohřev teplé vody ze slunce (booster)',
+        nazev: 'Ohřev vody fotovoltaikou (booster)',
         popis: 'Když je dost výroby a baterie je nabitá, jednou denně dohřeje bojler na vyšší teplotu. Teplá voda je pak připravená na večer z energie ze střechy, ne ze sítě.',
       },
       {
@@ -49,8 +49,8 @@ const sekce = [
     icon: `<rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>`,
     funkce: [
       {
-        nazev: 'Nabíjení z přebytků FVE',
-        popis: 'Výkon nabíječky se průběžně upravuje podle aktuálního přebytku fotovoltaiky. Auto jede na slunce – místo aby přebytek odcházel do sítě.',
+        nazev: 'Nabíjení elektromobilu z fotovoltaiky',
+        popis: 'Výkon wallboxu se průběžně upravuje podle aktuálního přebytku fotovoltaiky. Auto jede na slunce – místo aby přebytek odcházel do sítě.',
       },
       {
         nazev: 'Rychlé nabití na jedno tlačítko',
@@ -79,12 +79,16 @@ const sekce = [
   },
   {
     id: 'prehled',
-    nadpis: 'Přehled a ovládání',
+    nadpis: 'Přehled a ovládání přes internet',
     icon: `<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>`,
     funkce: [
       {
         nazev: 'Dashboard v mobilu i počítači',
         popis: 'Živý diagram toku energie: fotovoltaika → dům → baterie / síť / tepelné čerpadlo / auto. Čáry jsou animované podle výkonu. Vidíte, co se děje teď.',
+      },
+      {
+        nazev: 'Ovládání tepelného čerpadla přes internet',
+        popis: 'Teplotu v domě, teplou vodu i scény nastavíte v mobilu odkudkoli, ve stejné aplikaci, kde vidíte fotovoltaiku. Aplikace výrobce vám zůstane a můžete ji používat dál.',
       },
       {
         nazev: 'Každá elektrárna zvlášť',
@@ -143,8 +147,8 @@ const sekce = [
 ---
 
 <Layout
-  title="Funkce sun bee – topení, voda a nabíjení z přebytků FVE"
-  description="Solární přitápění, ohřev vody ze slunce, nabíjení elektromobilu z přebytků FVE, scény, ochrana proti legionele a dashboard v mobilu. Přehled funkcí sun bee."
+  title="Ovládání tepelného čerpadla, wallboxu a FVE – funkce sun bee"
+  description="Ovládání tepelného čerpadla přes internet, ohřev vody fotovoltaikou, nabíjení elektromobilu z přebytků FVE a přehled v mobilu. Všechny funkce sun bee."
   breadcrumb="Funkce"
 >
   <Header />
