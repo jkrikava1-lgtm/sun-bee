@@ -1,0 +1,85 @@
+---
+import { GA4_ID } from '../config';
+// Google Analytics se načte až po souhlasu. Volba platí 12 měsíců, jde změnit odkazem v patičce.
+---
+
+{GA4_ID && (
+  <div
+    id="cookie-banner"
+    data-ga={GA4_ID}
+    role="region"
+    aria-label="Souhlas s cookies"
+    class="hidden fixed bottom-0 left-0 right-0 z-[60] p-4"
+  >
+    <div class="max-w-3xl mx-auto bg-white border border-gray-200 rounded-2xl shadow-xl px-6 py-5 flex flex-col sm:flex-row sm:items-center gap-4">
+      <p class="flex-1 text-sm text-gray-600 leading-relaxed">
+        Rádi bychom měřili návštěvnost přes Google Analytics, abychom web zlepšovali. Bez vašeho souhlasu nic neměříme.{' '}
+        <a href="/soukromi" class="underline hover:text-gray-900">Více o soukromí</a>
+      </p>
+      <div class="flex gap-3 shrink-0">
+        <button type="button" id="cookie-no" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold px-5 py-2.5 rounded-xl transition-colors text-sm">Odmítnout</button>
+        <button type="button" id="cookie-yes" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold px-5 py-2.5 rounded-xl transition-colors text-sm">Povolit</button>
+      </div>
+    </div>
+  </div>
+)}
+
+<script>
+  const banner = document.getElementById('cookie-banner');
+  const id = banner?.dataset.ga;
+  if (banner && id) {
+    const KEY = 'sb-consent';
+    const YEAR = 365 * 24 * 3600 * 1000;
+    const w = window as any;
+
+    const read = (): string | null => {
+      try {
+        const c = JSON.parse(localStorage.getItem(KEY) || 'null');
+        return c && Date.now() - c.t < YEAR ? c.v : null;
+      } catch { return null; }
+    };
+    const save = (v: string) => {
+      try { localStorage.setItem(KEY, JSON.stringify({ v, t: Date.now() })); } catch {}
+    };
+    const load = () => {
+      if (w.gtag) return;
+      w.dataLayer = w.dataLayer || [];
+      w.gtag = function () { w.dataLayer.push(arguments); };
+      w.gtag('js', new Date());
+      w.gtag('config', id);
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+      document.head.appendChild(s);
+    };
+
+    const choice = read();
+    if (choice === 'yes') load();
+    else if (!choice) banner.classList.remove('hidden');
+
+    document.getElementById('cookie-yes')!.addEventListener('click', () => {
+      save('yes');
+      banner.classList.add('hidden');
+      load();
+    });
+    document.getElementById('cookie-no')!.addEventListener('click', () => {
+      save('no');
+      banner.classList.add('hidden');
+      // Odvolání dřívějšího souhlasu: smazat cookies GA a načíst stránku bez měření.
+      const ga = document.cookie.split('; ').map((c) => c.split('=')[0]).filter((n) => n.startsWith('_ga'));
+      const domain = location.hostname.replace(/^www\./, '');
+      ga.forEach((n) => {
+        document.cookie = `${n}=; path=/; max-age=0`;
+        document.cookie = `${n}=; path=/; domain=.${domain}; max-age=0`;
+      });
+      if (w.gtag) location.reload();
+    });
+    document.getElementById('cookie-settings')?.addEventListener('click', () => banner.classList.remove('hidden'));
+
+    // Zájem o kontakt: klik na e-mail nebo telefon (formulář hlásí generate_lead sám).
+    document.addEventListener('click', (e) => {
+      const href = (e.target as Element).closest?.('a')?.getAttribute('href') ?? '';
+      if (/^(mailto|tel):/.test(href)) w.gtag?.('event', 'contact_click', { method: href.split(':')[0] });
+    });
+  }
+</script>

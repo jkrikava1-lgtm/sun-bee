@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import CookieConsent from '../components/CookieConsent.astro';
 interface Props {
   title?: string;
   description?: string;
@@ -129,5 +130,6 @@ const graph = {
   </head>
   <body class="bg-white text-gray-900 antialiased">
     <slot />
+    <CookieConsent />
   </body>
 </html>

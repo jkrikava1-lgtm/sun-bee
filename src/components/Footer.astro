@@ -1,4 +1,5 @@
 ---
+import { GA4_ID } from '../config';
 ---
 
 <footer class="border-t border-gray-100 py-8">
@@ -38,6 +39,8 @@
         <a href="/zarizeni" class="hover:text-gray-600 transition-colors">Zařízení</a>
         <a href="/faq" class="hover:text-gray-600 transition-colors">FAQ</a>
         <a href="/kontakt" class="hover:text-gray-600 transition-colors">Kontakt</a>
+        <a href="/soukromi" class="hover:text-gray-600 transition-colors">Soukromí</a>
+        {GA4_ID && <button type="button" id="cookie-settings" class="cursor-pointer hover:text-gray-600 transition-colors">Nastavení cookies</button>}
       </nav>
     </div>
     <address class="not-italic text-xs flex flex-wrap justify-center gap-x-3 gap-y-1">

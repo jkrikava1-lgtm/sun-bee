@@ -156,6 +156,7 @@ import Footer from '../components/Footer.astro';
       const json = await res.json();
       if (json.ok) {
         form.reset();
+        (window as any).gtag?.('event', 'generate_lead', { form: 'kontakt' });
         successEl.classList.remove('hidden');
       } else {
         errorEl.textContent = json.error ?? 'Něco se pokazilo.';
