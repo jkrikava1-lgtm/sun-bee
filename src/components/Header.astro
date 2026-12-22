@@ -5,7 +5,6 @@ const navLinks = [
   { href: '/funkce', label: 'Funkce' },
   { href: '/zarizeni', label: 'Zařízení' },
   { href: '/faq', label: 'FAQ' },
-  { href: '/kontakt', label: 'Kontakt' },
 ];
 
 const current = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
@@ -37,11 +36,11 @@ const current = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1'
     <!-- CTA + hamburger -->
     <div class="flex items-center gap-2">
       <a
-        href="/#demo"
+        href="/kontakt"
         class="hidden md:inline-block text-xs font-semibold tracking-wide bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-full transition-colors duration-300"
         id="nav-cta"
       >
-        Živé demo
+        Kontakt
       </a>
 
       <button
@@ -78,10 +77,10 @@ const current = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1'
         </a>
       ))}
       <a
-        href="/#demo"
+        href="/kontakt"
         class="mt-2 bg-amber-500 hover:bg-amber-600 text-white font-semibold px-4 py-2.5 rounded-xl text-sm text-center transition-colors"
       >
-        Živé demo
+        Kontakt
       </a>
     </nav>
   </div>
